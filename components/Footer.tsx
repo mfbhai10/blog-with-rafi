@@ -75,7 +75,7 @@ export default function Footer() {
             </h3>
             <p className="text-sm leading-6 text-muted">
               Full-Stack Web, DevOps, এবং Generative AI / LLM Research নিয়ে
-              মুতাসিম ফুয়াদ রাফির personal dev log।
+              মুতাসিম ফুয়াদ রাফি-র personal dev log।
             </p>
           </div>
 

@@ -7,7 +7,7 @@ import { getAllPosts } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Dev Logs | Blog with Rafi",
   description:
-    "রাফির dev log, coding note, tutorial, আর শেখার journey-এর লেখা পড়ুন।",
+    "রাফি-র dev log, coding note, tutorial, আর শেখার journey-এর লেখা পড়ুন।",
 };
 
 export default function BlogPage() {

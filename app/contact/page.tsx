@@ -10,7 +10,7 @@ type ContactItem = {
 export const metadata: Metadata = {
   title: "যোগাযোগ | Blog with Rafi",
   description:
-    "মুতাসিম ফুয়াদ রাফির সাথে Full-Stack Web, DevOps, LLM Research, এবং collaboration-এর জন্য যোগাযোগ করুন।",
+    "মুতাসিম ফুয়াদ রাফি-র সাথে Full-Stack Web, DevOps, LLM Research, এবং collaboration-এর জন্য যোগাযোগ করুন।",
 };
 
 const contactItems: ContactItem[] = [
