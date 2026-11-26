@@ -59,7 +59,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:mt-8 sm:text-lg sm:leading-8 lg:text-xl">
-              আমি মুতাছিম ফুয়াদ রাফি, UIU-এর CSE শিক্ষার্থী। Full-Stack Web,
+              আমি মুতাসিম ফুয়াদ রাফি, UIU-এর CSE শিক্ষার্থী। Full-Stack Web,
               DevOps, এবং LLM token minimization রিসার্চ নিয়ে আমার শেখা ও কাজের
               অভিজ্ঞতা সহজ ভাষায় শেয়ার করি।
             </p>
@@ -292,10 +292,10 @@ export default function HomePage() {
             <div className="rounded-4xl border border-border bg-surface p-6 sm:p-8 lg:p-10">
               <SectionTitle
                 title="আমার সম্পর্কে"
-                description="মুতাছিম ফুয়াদ রাফি কে, আর এই blog-এ কী পাওয়া যাবে।"
+                description="মুতাসিম ফুয়াদ রাফি কে, আর এই blog-এ কী পাওয়া যাবে।"
               />
               <p className="max-w-3xl text-sm leading-7 text-muted sm:text-base">
-                আমি মুতাছিম ফুয়াদ রাফি — বাংলাদেশের United International
+                আমি মুতাসিম ফুয়াদ রাফি — বাংলাদেশের United International
                 University (UIU)-এর CSE (১০ম ট্রাইমেস্টার) শিক্ষার্থী। বর্তমানে
                 Final Year Design Project-এ LLM-এর input-output token
                 minimization (CoT, MoE, GRPO) নিয়ে রিসার্চ করছি, পাশাপাশি

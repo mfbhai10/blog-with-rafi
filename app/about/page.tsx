@@ -5,7 +5,7 @@ import SectionTitle from "@/components/SectionTitle";
 export const metadata: Metadata = {
   title: "আমার সম্পর্কে | Blog with Rafi",
   description:
-    "মুতাছিম ফুয়াদ রাফি — UIU-এর CSE শিক্ষার্থী; Full-Stack Web Development, DevOps, এবং LLM / Generative AI Research নিয়ে কাজ ও লেখালেখি।",
+    "মুতাসিম ফুয়াদ রাফি — UIU-এর CSE শিক্ষার্থী; Full-Stack Web Development, DevOps, এবং LLM / Generative AI Research নিয়ে কাজ ও লেখালেখি।",
 };
 
 const learningAreas = [
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 আমার সম্পর্কে · বাংলাদেশ
               </div>
               <h1 className="font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl">
-                হাই, আমি মুতাছিম ফুয়াদ রাফি।
+                হাই, আমি মুতাসিম ফুয়াদ রাফি।
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
                 আমি United International University (UIU)-এর B.Sc. in CSE
@@ -111,7 +111,7 @@ export default function AboutPage() {
             />
             <div className="space-y-4 text-sm leading-7 text-muted sm:text-base">
               <p>
-                আমি মুতাছিম ফুয়াদ রাফি, বাংলাদেশ থেকে বলছি। বর্তমানে United
+                আমি মুতাসিম ফুয়াদ রাফি, বাংলাদেশ থেকে বলছি। বর্তমানে United
                 International University (UIU)-তে Computer Science and
                 Engineering-এ ১০ম ট্রাইমেস্টারে পড়াশোনা করছি।
               </p>
