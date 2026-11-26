@@ -51,7 +51,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:gap-10">
           <div className="relative">
             <div className="mb-5 inline-flex items-center rounded-full border border-border bg-surface/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-muted shadow-sm backdrop-blur">
-              Personal Developer Blog
+              Mutasim Fuad Rafi · UIU CSE
             </div>
 
             <h1 className="max-w-3xl font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl xl:text-7xl">
@@ -59,8 +59,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:mt-8 sm:text-lg sm:leading-8 lg:text-xl">
-              আমি web development, AI lab project, coding note, আর একজন CSE
-              student হিসেবে শেখার journey নিয়ে সহজ ভাষায় লিখি।
+              আমি মুতাছিম ফুয়াদ রাফি, UIU-এর CSE শিক্ষার্থী। Full-Stack Web,
+              DevOps, এবং LLM token minimization রিসার্চ নিয়ে আমার শেখা ও কাজের
+              অভিজ্ঞতা সহজ ভাষায় শেয়ার করি।
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -104,10 +105,22 @@ export default function HomePage() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
-                  { label: "Web Development", value: "ফ্রন্টএন্ড, layout, UI" },
-                  { label: "AI Lab Notes", value: "পরীক্ষা আর শেখা" },
-                  { label: "Learning Videos", value: "সংক্ষিপ্ত explainers" },
-                  { label: "Projects", value: "build, ship, improve" },
+                  {
+                    label: "Full-Stack Web",
+                    value: "MERN, TypeScript, Next.js",
+                  },
+                  {
+                    label: "LLM Research",
+                    value: "CoT, MoE, GRPO & evals",
+                  },
+                  {
+                    label: "DevOps & Linux",
+                    value: "OrbStack & containers",
+                  },
+                  {
+                    label: "Python & Testing",
+                    value: "NumPy, Selenium 4, DBMS",
+                  },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -279,13 +292,14 @@ export default function HomePage() {
             <div className="rounded-4xl border border-border bg-surface p-6 sm:p-8 lg:p-10">
               <SectionTitle
                 title="আমার সম্পর্কে"
-                description="রাফি কে, আর এই blog-এ কী পাওয়া যাবে।"
+                description="মুতাছিম ফুয়াদ রাফি কে, আর এই blog-এ কী পাওয়া যাবে।"
               />
               <p className="max-w-3xl text-sm leading-7 text-muted sm:text-base">
-                আমি রাফি। United International University-এর CSE student হিসেবে
-                web development, AI, আর software engineering শিখছি। এই space-এ
-                আমি যা শিখছি, যা বানাচ্ছি, আর developer হিসেবে কীভাবে grow করছি,
-                তা লিখে রাখি।
+                আমি মুতাছিম ফুয়াদ রাফি — বাংলাদেশের United International
+                University (UIU)-এর CSE (১০ম ট্রাইমেস্টার) শিক্ষার্থী। বর্তমানে
+                Final Year Design Project-এ LLM-এর input-output token
+                minimization (CoT, MoE, GRPO) নিয়ে রিসার্চ করছি, পাশাপাশি
+                MERN, Next.js, DevOps ও containerized workflow নিয়ে কাজ করছি।
               </p>
               <Link
                 href="/about"
@@ -301,10 +315,10 @@ export default function HomePage() {
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {[
-                  "Web development",
-                  "Frontend development",
-                  "AI",
-                  "Project note",
+                  "Generative AI & LLM Research",
+                  "Full-Stack Web (MERN & Next.js)",
+                  "DevOps, Linux & OrbStack",
+                  "Python, Automation & DBMS",
                 ].map((item) => (
                   <div
                     key={item}

@@ -28,9 +28,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Blog with Rafi | রাফির dev log",
+  title: "Blog with Rafi | মুতাছিম ফুয়াদ রাফির Dev Log",
   description:
-    "রাফির personal dev log, যেখানে web development, AI lab project, coding note, আর learning journey শেয়ার করা হয়।",
+    "মুতাছিম ফুয়াদ রাফির personal dev log — Full-Stack Web Development, DevOps, এবং Generative AI / LLM Research নিয়ে বাংলায় নোট ও টিউটোরিয়াল।",
 };
 
 export default function RootLayout({

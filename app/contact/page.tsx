@@ -10,7 +10,7 @@ type ContactItem = {
 export const metadata: Metadata = {
   title: "যোগাযোগ | Blog with Rafi",
   description:
-    "রাফির সাথে collaboration, coding discussion, আর professional যোগাযোগের জন্য যোগাযোগ করুন।",
+    "মুতাছিম ফুয়াদ রাফির সাথে Full-Stack Web, DevOps, LLM Research, এবং collaboration-এর জন্য যোগাযোগ করুন।",
 };
 
 const contactItems: ContactItem[] = [
@@ -51,8 +51,8 @@ export default function ContactPage() {
                 যোগাযোগ
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-                coding, প্রজেক্ট, collaboration, বা learning নিয়ে কথা বলতে চাইলে
-                যোগাযোগ করতে পারো।
+                Full-Stack Web, DevOps, LLM রিসার্চ, প্রজেক্ট, বা
+                collaboration নিয়ে কথা বলতে চাইলে নির্দ্বিধায় যোগাযোগ করতে পারো।
               </p>
             </div>
           </div>

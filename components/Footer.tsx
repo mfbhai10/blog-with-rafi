@@ -74,8 +74,8 @@ export default function Footer() {
               Blog with Rafi
             </h3>
             <p className="text-sm leading-6 text-muted">
-              web development, AI lab project, coding note, আর learning journey
-              নিয়ে রাফির personal dev log।
+              Full-Stack Web, DevOps, এবং Generative AI / LLM Research নিয়ে
+              মুতাছিম ফুয়াদ রাফির personal dev log।
             </p>
           </div>
 
