@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 import matter from "gray-matter";
 import readingTime from "reading-time";
 
@@ -29,7 +30,7 @@ const postsDirectory = path.join(process.cwd(), "content", "blog");
 /**
  * Get all blog post slugs
  */
-export function getAllPostSlugs(): string[] {
+export const getAllPostSlugs = cache((): string[] => {
   if (!fs.existsSync(postsDirectory)) {
     return [];
   }
@@ -38,7 +39,7 @@ export function getAllPostSlugs(): string[] {
   return files
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => file.replace(/\.mdx$/, ""));
-}
+});
 
 /**
  * Parse a single MDX file and return post data
@@ -63,7 +64,7 @@ function parsePost(filePath: string, slug: string): Post {
 /**
  * Get a single post by slug
  */
-export function getPostBySlug(slug: string): Post | null {
+export const getPostBySlug = cache((slug: string): Post | null => {
   try {
     const filePath = path.join(postsDirectory, `${slug}.mdx`);
 
@@ -76,13 +77,13 @@ export function getPostBySlug(slug: string): Post | null {
     console.error(`Error reading post: ${slug}`, error);
     return null;
   }
-}
+});
 
 /**
  * Get all posts with previews (frontmatter + reading time)
  * Sorted by date (newest first)
  */
-export function getAllPosts(): PostPreview[] {
+export const getAllPosts = cache((): PostPreview[] => {
   const slugs = getAllPostSlugs();
 
   const posts = slugs
@@ -108,7 +109,7 @@ export function getAllPosts(): PostPreview[] {
   return posts.sort((a, b) => {
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
-}
+});
 
 /**
  * Get posts by category

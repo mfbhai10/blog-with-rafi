@@ -44,6 +44,7 @@
   --color-surface-soft: var(--surface-soft);
   --color-text-primary: var(--text-primary);
   --color-text-muted: var(--text-muted);
+  --color-muted: var(--text-muted);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -51,27 +52,10 @@
   --color-accent-soft: var(--accent-soft);
   --color-code-bg: var(--code-bg);
   --font-sans: var(--font-body);
+  --font-body: var(--font-body);
+  --font-heading: var(--font-heading);
   --font-mono: var(--font-code);
-}
-
-/* Global transitions for theme-aware visual properties (respect reduced motion) */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-}
-
-*,
-*::before,
-*::after {
-  transition:
-    background-color 240ms ease,
-    color 240ms ease,
-    border-color 240ms ease,
-    box-shadow 240ms ease,
-    opacity 240ms ease;
+  --font-code: var(--font-code);
 }
 
 :where(a, button, [role="button"], input, select, textarea):focus-visible {
@@ -79,43 +63,36 @@
   outline-offset: 3px;
 }
 
-.animate-float-slow {
-  animation: float-slow 18s ease-in-out infinite;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-slow {
+    animation: float-slow 18s ease-in-out infinite;
+  }
 
-.animate-pulse-soft {
-  animation: pulse-soft 12s ease-in-out infinite;
+  .animate-pulse-soft {
+    animation: pulse-soft 12s ease-in-out infinite;
+  }
 }
 
 @keyframes float-slow {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   33% {
-    transform: translate3d(16px, -18px, 0) scale(1.03);
+    transform: translate3d(16px, -18px, 0);
   }
   66% {
-    transform: translate3d(-12px, 14px, 0) scale(0.98);
+    transform: translate3d(-12px, 14px, 0);
   }
 }
 
 @keyframes pulse-soft {
   0%,
   100% {
-    opacity: 0.35;
-    transform: scale(1);
+    opacity: 0.45;
   }
   50% {
-    opacity: 0.55;
-    transform: scale(1.03);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
-  .animate-pulse-soft {
-    animation: none !important;
+    opacity: 0.7;
   }
 }
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { formatDate } from "@/lib/date";
 
 interface BlogCardProps {
   title: string;
@@ -48,7 +49,7 @@ export default function BlogCard({
           </div>
         ) : null}
         <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted sm:text-sm">
-          <span>{date}</span>
+          <span>{formatDate(date)}</span>
           <span>{readingTime}</span>
         </div>
       </article>

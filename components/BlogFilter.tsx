@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SectionTitle from "@/components/SectionTitle";
 import BlogCard from "@/components/BlogCard";
 
@@ -20,12 +21,48 @@ interface BlogFilterProps {
 }
 
 export default function BlogFilter({ posts, categories }: BlogFilterProps) {
-  const [selected, setSelected] = useState<string>("All");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const rawTopic = searchParams.get("topic")?.trim() ?? "";
+
+  const matchedCategory = useMemo(() => {
+    if (!rawTopic) return "All";
+    const found = categories.find(
+      (cat) => cat.toLowerCase() === rawTopic.toLowerCase(),
+    );
+    return found ?? null;
+  }, [rawTopic, categories]);
+
+  const selectedCategory = matchedCategory ?? "All";
+  const isTagFilter = Boolean(rawTopic) && matchedCategory === null;
 
   const filtered = useMemo(() => {
-    if (selected === "All") return posts;
-    return posts.filter((p) => p.category === selected);
-  }, [selected, posts]);
+    if (!rawTopic) return posts;
+
+    if (matchedCategory) {
+      return posts.filter((p) => p.category === matchedCategory);
+    }
+
+    const lowerTopic = rawTopic.toLowerCase();
+    return posts.filter(
+      (p) =>
+        p.category.toLowerCase() === lowerTopic ||
+        p.tags.some((tag) => tag.toLowerCase() === lowerTopic),
+    );
+  }, [rawTopic, matchedCategory, posts]);
+
+  function selectCategory(cat: string) {
+    if (cat === "All") {
+      router.replace(pathname, { scroll: false });
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("topic", cat);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }
 
   return (
     <div className="space-y-8">
@@ -37,11 +74,12 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
 
         <div className="flex flex-wrap items-center gap-3">
           <button
-            aria-pressed={selected === "All"}
-            onClick={() => setSelected("All")}
-            className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
-              selected === "All"
-                ? "bg-accent text-white border border-accent"
+            type="button"
+            aria-pressed={!rawTopic || (selectedCategory === "All" && !isTagFilter)}
+            onClick={() => selectCategory("All")}
+            className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+              !rawTopic
+                ? "border border-accent bg-accent text-white"
                 : "border border-border bg-surface-soft text-primary hover:bg-accent-soft hover:text-accent"
             }`}
           >
@@ -50,12 +88,13 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
 
           {categories.map((cat) => (
             <button
+              type="button"
               key={cat}
-              aria-pressed={selected === cat}
-              onClick={() => setSelected(cat)}
-              className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                selected === cat
-                  ? "bg-accent text-white border border-accent"
+              aria-pressed={matchedCategory === cat}
+              onClick={() => selectCategory(cat)}
+              className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                matchedCategory === cat
+                  ? "border border-accent bg-accent text-white"
                   : "border border-border bg-surface-soft text-primary hover:bg-accent-soft hover:text-accent"
               }`}
             >
@@ -63,6 +102,22 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
             </button>
           ))}
         </div>
+
+        {isTagFilter ? (
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
+            <span>
+              টপিক ফিল্টার:{" "}
+              <strong className="font-semibold text-primary">{rawTopic}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => selectCategory("All")}
+              className="rounded-full border border-border bg-surface-soft px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-accent-soft hover:text-accent"
+            >
+              ফিল্টার মুছুন
+            </button>
+          </div>
+        ) : null}
       </div>
 
       <div>

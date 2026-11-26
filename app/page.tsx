@@ -3,45 +3,7 @@ import SectionTitle from "@/components/SectionTitle";
 import BlogCard from "@/components/BlogCard";
 import TopicPill from "@/components/TopicPill";
 import VideoCard from "@/components/VideoCard";
-
-const sampleBlogPosts = [
-  {
-    id: 1,
-    title: "Next.js App Router দিয়ে শুরু",
-    excerpt:
-      "Next.js App Router দিয়ে modern React app বানানোর routing, layout, আর server component basics সহজভাবে বুঝি।",
-    date: "2026-05-10",
-    readTime: "৮ মিনিট পড়া",
-    topic: "Next.js",
-  },
-  {
-    id: 2,
-    title: "React Hooks: useEffect আর useContext",
-    excerpt:
-      "React hooks-এর মূল ধারণা আর side effect, global state manage করার সহজ ব্যাখ্যা।",
-    date: "2026-05-05",
-    readTime: "১২ মিনিট পড়া",
-    topic: "React",
-  },
-  {
-    id: 3,
-    title: "JavaScript Async/Await প্যাটার্ন",
-    excerpt:
-      "Promise আর error handle করার practical pattern দিয়ে asynchronous JavaScript সহজ করি।",
-    date: "2026-04-28",
-    readTime: "১০ মিনিট পড়া",
-    topic: "JavaScript",
-  },
-];
-
-const topics = [
-  { name: "React", count: 12 },
-  { name: "Next.js", count: 8 },
-  { name: "JavaScript", count: 15 },
-  { name: "TypeScript", count: 6 },
-  { name: "ওয়েব ডেভেলপমেন্ট", count: 10 },
-  { name: "AI & ML", count: 4 },
-];
+import { getAllPosts } from "@/lib/posts";
 
 const videoPreviews = [
   {
@@ -49,7 +11,7 @@ const videoPreviews = [
     description:
       "responsive layout, spacing system, আর ছোট ছোট CSS decision দিয়ে page কেমন polished হয়, সেটা দেখো।",
     category: "HTML & CSS",
-    youtubeId: "dQw4w9WgXcQ",
+    youtubeId: "G3e-cpL7ofc",
   },
   {
     title: "React Component আর State সহজভাবে",
@@ -68,12 +30,23 @@ const videoPreviews = [
 ];
 
 export default function HomePage() {
+  const allPosts = getAllPosts();
+  const latestPosts = allPosts.slice(0, 3);
+
+  const categoryCounts = new Map<string, number>();
+  for (const post of allPosts) {
+    categoryCounts.set(
+      post.category,
+      (categoryCounts.get(post.category) ?? 0) + 1,
+    );
+  }
+  const topics = Array.from(categoryCounts.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
   return (
     <div className="w-full">
       <section className="relative overflow-hidden px-6 py-16 sm:py-20 lg:py-28">
-        <div className="absolute inset-0 -z-10 bg-background" />
-        <div className="absolute left-1/2 top-0 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-primary/15 blur-3xl sm:h-96 sm:w-96" />
-        <div className="absolute right-0 top-24 -z-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl sm:h-80 sm:w-80" />
 
         <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:gap-10">
           <div className="relative">
@@ -163,14 +136,16 @@ export default function HomePage() {
             />
 
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {sampleBlogPosts.map((post) => (
+              {latestPosts.map((post) => (
                 <BlogCard
-                  key={post.id}
+                  key={post.slug}
                   title={post.title}
-                  description={post.excerpt}
-                  category={post.topic}
+                  description={post.description}
+                  category={post.category}
                   date={post.date}
-                  readingTime={post.readTime}
+                  readingTime={post.readingTime}
+                  href={`/blog/${post.slug}`}
+                  tags={post.tags}
                 />
               ))}
             </div>
@@ -208,7 +183,7 @@ export default function HomePage() {
                     key={topic.name}
                     label={topic.name}
                     count={topic.count}
-                    href={`/blog?topic=${topic.name.toLowerCase()}`}
+                    href={`/blog?topic=${encodeURIComponent(topic.name)}`}
                   />
                 ))}
               </div>

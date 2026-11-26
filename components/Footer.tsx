@@ -9,7 +9,12 @@ export default function Footer() {
     { label: "যোগাযোগ", href: "/contact" },
   ];
 
-  const socialLinks = [
+  const socialLinks: Array<{
+    label: string;
+    href: string;
+    external?: boolean;
+    icon: React.ReactNode;
+  }> = [
     {
       label: "GitHub",
       href: "https://github.com/mfbhai10/",
@@ -43,8 +48,9 @@ export default function Footer() {
       ),
     },
     {
-      label: "YouTube",
-      href: "https://youtube.com",
+      label: "ভিডিও লাইব্রেরি",
+      href: "/videos",
+      external: false,
       icon: (
         <svg
           className="h-5 w-5"
@@ -97,18 +103,29 @@ export default function Footer() {
               যোগাযোগ
             </h3>
             <div className="flex flex-wrap gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.href}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-soft text-muted transition-colors hover:bg-accent-soft hover:text-accent"
-                  aria-label={social.label}
-                >
-                  {social.icon}
-                </a>
-              ))}
+              {socialLinks.map((social) =>
+                social.external === false ? (
+                  <Link
+                    key={social.href}
+                    href={social.href}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-soft text-muted transition-colors hover:bg-accent-soft hover:text-accent"
+                    aria-label={social.label}
+                  >
+                    {social.icon}
+                  </Link>
+                ) : (
+                  <a
+                    key={social.href}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface-soft text-muted transition-colors hover:bg-accent-soft hover:text-accent"
+                    aria-label={social.label}
+                  >
+                    {social.icon}
+                  </a>
+                ),
+              )}
             </div>
           </div>
         </div>

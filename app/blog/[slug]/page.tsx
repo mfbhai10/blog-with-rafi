@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { formatDate } from "@/lib/date";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/posts";
 
 type BlogPostPageProps = {
@@ -20,20 +21,7 @@ type MarkdownListItemProps = ComponentPropsWithoutRef<"li">;
 type MarkdownBlockquoteProps = ComponentPropsWithoutRef<"blockquote">;
 type MarkdownCodeProps = ComponentPropsWithoutRef<"code">;
 type MarkdownAnchorProps = ComponentPropsWithoutRef<"a">;
-
-function formatDate(date: string) {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return date;
-  }
-
-  return new Intl.DateTimeFormat("bn-BD", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(parsedDate);
-}
+type MarkdownImageProps = ComponentPropsWithoutRef<"img">;
 
 function getPostOrNotFound(slug: string) {
   const post = getPostBySlug(slug);
@@ -67,12 +55,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const hasTags = post.tags.length > 0;
 
   return (
-    <main className="px-4 py-16 sm:px-6 sm:py-20">
+    <div className="px-4 py-16 sm:px-6 sm:py-20">
       <article className="mx-auto max-w-3xl">
         <div className="relative overflow-hidden rounded-4xl border border-border bg-linear-to-br from-surface via-surface-soft/80 to-background p-6 shadow-sm sm:p-8 lg:p-10">
-          <div className="absolute right-0 top-0 -z-10 h-44 w-44 rounded-full bg-primary/10 blur-3xl" />
-          <div className="absolute bottom-0 left-0 -z-10 h-44 w-44 rounded-full bg-accent/10 blur-3xl" />
-
           <Link
             href="/blog"
             className="inline-flex items-center text-sm font-medium text-accent transition-colors duration-300 hover:text-primary"
@@ -85,7 +70,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 font-medium text-accent">
                 {post.category}
               </span>
-              <span>{formatDate(post.date)}</span>
+              <span>{formatDate(post.date, "long")}</span>
               <span>{post.readingTime}</span>
             </div>
 
@@ -113,7 +98,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl rounded-4xl border border-border bg-surface p-6 shadow-sm sm:p-8 lg:p-10">
-          <div className="blog-article text-[17px] leading-8 text-primary sm:text-lg sm:leading-9">
+          <div className="blog-article text-[17px] leading-8 text-text-primary sm:text-lg sm:leading-9">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
@@ -143,7 +128,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 ),
                 p: ({ children, ...props }: MarkdownParagraphProps) => (
                   <p
-                    className="mb-6 text-[17px] leading-8 text-primary/90 sm:text-lg"
+                    className="mb-6 text-[17px] leading-8 text-text-primary/90 sm:text-lg"
                     {...props}
                   >
                     {children}
@@ -151,7 +136,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 ),
                 ul: ({ children, ...props }: MarkdownListProps) => (
                   <ul
-                    className="mb-6 ml-6 list-disc space-y-2 text-[17px] leading-8 text-primary/90 sm:text-lg"
+                    className="mb-6 ml-6 list-disc space-y-2 text-[17px] leading-8 text-text-primary/90 sm:text-lg"
                     {...props}
                   >
                     {children}
@@ -159,7 +144,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 ),
                 ol: ({ children, ...props }: MarkdownOrderedListProps) => (
                   <ol
-                    className="mb-6 ml-6 list-decimal space-y-2 text-[17px] leading-8 text-primary/90 sm:text-lg"
+                    className="mb-6 ml-6 list-decimal space-y-2 text-[17px] leading-8 text-text-primary/90 sm:text-lg"
                     {...props}
                   >
                     {children}
@@ -175,10 +160,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   ...props
                 }: MarkdownBlockquoteProps) => (
                   <blockquote
-                    className="my-8 rounded-3xl border border-border bg-surface-soft px-5 py-5 text-primary/90 shadow-sm sm:px-6"
+                    className="my-8 rounded-3xl border border-border bg-surface-soft px-5 py-5 text-text-primary/90 shadow-sm sm:px-6"
                     {...props}
                   >
-                    <div className="border-l-4 border-accent pl-4 italic text-[17px] leading-8 text-primary/90 sm:text-lg">
+                    <div className="border-l-4 border-accent pl-4 italic text-[17px] leading-8 text-text-primary/90 sm:text-lg">
                       {children}
                     </div>
                   </blockquote>
@@ -202,7 +187,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   if (isInline) {
                     return (
                       <code
-                        className="rounded-md border border-border bg-code-bg px-1.5 py-0.5 font-mono text-[0.9em] text-primary"
+                        className="rounded-md border border-border bg-code-bg px-1.5 py-0.5 font-mono text-[0.9em] text-text-primary"
                         {...props}
                       >
                         {children}
@@ -212,7 +197,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
                   return (
                     <code
-                      className="block overflow-x-auto rounded-3xl bg-code-bg px-5 py-4 font-mono text-sm leading-7 text-primary"
+                      className="block overflow-x-auto rounded-3xl bg-code-bg px-5 py-4 font-mono text-sm leading-7 text-text-primary"
                       {...props}
                     >
                       {children}
@@ -230,7 +215,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 hr: (props) => (
                   <hr className="my-10 border-border" {...props} />
                 ),
-                img: () => null,
+                img: ({ src, alt, ...props }: MarkdownImageProps) => {
+                  if (!src) return null;
+                  return (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={src}
+                      alt={alt ?? ""}
+                      loading="lazy"
+                      decoding="async"
+                      className="my-8 max-w-full rounded-2xl border border-border shadow-sm"
+                      {...props}
+                    />
+                  );
+                },
               }}
             >
               {post.content}
@@ -238,6 +236,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
       </article>
-    </main>
+    </div>
   );
 }

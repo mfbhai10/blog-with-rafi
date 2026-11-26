@@ -17,23 +17,23 @@ const contactItems: ContactItem[] = [
   {
     label: "ইমেইল",
     description: "coding, project, বা collaboration নিয়ে সরাসরি message পাঠাও।",
-    href: "https://example.com/email",
+    href: "mailto:mutasimfuadrafi10@gmail.com",
   },
   {
     label: "GitHub",
     description: "আমি যে code, project, আর repository বানাচ্ছি, সেগুলো দেখো।",
-    href: "https://example.com/github",
+    href: "https://github.com/mfbhai10/",
   },
   {
     label: "LinkedIn",
     description:
       "পেশাদার আপডেট, collaboration, আর networking-এর জন্য যোগাযোগ করো।",
-    href: "https://example.com/linkedin",
+    href: "https://www.linkedin.com/in/mutasim-fuad-rafi-32b67828a/?skipRedirect=true",
   },
   {
     label: "পোর্টফোলিও",
     description: "selected project আর work sample এক জায়গায় দেখো।",
-    href: "https://example.com/portfolio",
+    href: "https://mfr-portfolio.vercel.app",
   },
 ];
 
@@ -41,10 +41,6 @@ export default function ContactPage() {
   return (
     <div className="w-full">
       <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-10 bg-background" />
-        <div className="absolute left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl sm:h-96 sm:w-96" />
-        <div className="absolute right-0 top-24 -z-10 h-64 w-64 rounded-full bg-accent/10 blur-3xl sm:h-80 sm:w-80" />
-
         <div className="mx-auto max-w-6xl">
           <div className="rounded-4xl border border-border bg-linear-to-br from-surface via-surface-soft/80 to-background p-6 shadow-sm sm:p-8 lg:p-10">
             <div className="max-w-3xl">
@@ -71,28 +67,31 @@ export default function ContactPage() {
           />
 
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {contactItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col rounded-4xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-                  {item.label}
-                </p>
-                <h2 className="mt-3 text-xl font-semibold tracking-tight text-primary transition-colors duration-300 group-hover:text-accent">
-                  {item.label}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted">
-                  {item.description}
-                </p>
-                <span className="mt-6 text-sm font-medium text-accent transition-colors duration-300 group-hover:text-primary">
-                  লিংক খুলুন →
-                </span>
-              </a>
-            ))}
+            {contactItems.map((item) => {
+              const isExternal = item.href.startsWith("http");
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  className="group flex h-full flex-col rounded-4xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
+                    {item.label}
+                  </p>
+                  <h2 className="mt-3 text-xl font-semibold tracking-tight text-primary transition-colors duration-300 group-hover:text-accent">
+                    {item.label}
+                  </h2>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-muted">
+                    {item.description}
+                  </p>
+                  <span className="mt-6 text-sm font-medium text-accent transition-colors duration-300 group-hover:text-primary">
+                    {isExternal ? "লিংক খুলুন →" : "ইমেইল পাঠান →"}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>

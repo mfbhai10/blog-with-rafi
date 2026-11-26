@@ -1,9 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import SectionTitle from "@/components/SectionTitle";
-import BlogCard from "@/components/BlogCard";
 import BlogFilter from "@/components/BlogFilter";
-import { getAllCategories, getAllPosts } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Dev Logs | Blog with Rafi",
@@ -11,31 +10,15 @@ export const metadata: Metadata = {
     "রাফির dev log, coding note, tutorial, আর শেখার journey-এর লেখা পড়ুন।",
 };
 
-function formatDate(date: string) {
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return date;
-  }
-
-  return new Intl.DateTimeFormat("bn-BD", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }).format(parsedDate);
-}
-
 export default function BlogPage() {
   const allPosts = getAllPosts();
-  const categories = getAllCategories();
+  const categories = Array.from(
+    new Set(allPosts.map((post) => post.category)),
+  ).sort();
 
   return (
     <div className="w-full">
       <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-10 bg-background" />
-        <div className="absolute left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl sm:h-96 sm:w-96" />
-        <div className="absolute right-0 top-20 -z-10 h-64 w-64 rounded-full bg-accent/10 blur-3xl sm:h-80 sm:w-80" />
-
         <div className="mx-auto max-w-6xl">
           <div className="rounded-4xl border border-border bg-linear-to-br from-surface via-surface-soft/80 to-background p-6 shadow-sm sm:p-8 lg:p-10">
             <div className="max-w-3xl">
@@ -58,7 +41,7 @@ export default function BlogPage() {
             </div>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl border border-border bg-background/80 p-4 backdrop-blur">
+              <div className="rounded-2xl border border-border bg-background/80 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
                   মোট পোস্ট
                 </p>
@@ -66,7 +49,7 @@ export default function BlogPage() {
                   {allPosts.length}
                 </p>
               </div>
-              <div className="rounded-2xl border border-border bg-background/80 p-4 backdrop-blur">
+              <div className="rounded-2xl border border-border bg-background/80 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
                   ক্যাটাগরি
                 </p>
@@ -74,7 +57,7 @@ export default function BlogPage() {
                   {categories.length}
                 </p>
               </div>
-              <div className="rounded-2xl border border-border bg-background/80 p-4 backdrop-blur">
+              <div className="rounded-2xl border border-border bg-background/80 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
                   ফোকাস
                 </p>
@@ -91,7 +74,15 @@ export default function BlogPage() {
         <div className="mx-auto max-w-6xl">
           {allPosts.length > 0 ? (
             <div className="space-y-8">
-              <BlogFilter posts={allPosts} categories={categories} />
+              <Suspense
+                fallback={
+                  <div className="rounded-4xl border border-border bg-surface p-8 text-sm text-muted">
+                    পোস্ট লোড হচ্ছে...
+                  </div>
+                }
+              >
+                <BlogFilter posts={allPosts} categories={categories} />
+              </Suspense>
             </div>
           ) : (
             <div className="rounded-4xl border border-dashed border-border bg-surface-soft py-16 text-center shadow-sm">

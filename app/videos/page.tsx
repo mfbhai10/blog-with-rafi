@@ -20,7 +20,7 @@ const videos: VideoItem[] = [
     description:
       "responsive layout, spacing system, আর ছোট ছোট CSS decision দিয়ে page কেমন polished হয়, সেটা দেখো।",
     category: "HTML & CSS",
-    youtubeId: "dQw4w9WgXcQ",
+    youtubeId: "G3e-cpL7ofc",
   },
   {
     title: "Real Project বানানোর জন্য JavaScript Basics",
@@ -63,10 +63,6 @@ export default function VideosPage() {
   return (
     <div className="w-full">
       <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20">
-        <div className="absolute inset-0 -z-10 bg-background" />
-        <div className="absolute left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/12 blur-3xl sm:h-96 sm:w-96" />
-        <div className="absolute right-0 top-24 -z-10 h-64 w-64 rounded-full bg-accent/10 blur-3xl sm:h-80 sm:w-80" />
-
         <div className="mx-auto max-w-6xl">
           <div className="rounded-4xl border border-border bg-linear-to-br from-surface via-surface-soft/80 to-background p-6 shadow-sm sm:p-8 lg:p-10">
             <div className="max-w-3xl">
