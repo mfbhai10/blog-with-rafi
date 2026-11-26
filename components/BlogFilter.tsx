@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SectionTitle from "@/components/SectionTitle";
 import BlogCard from "@/components/BlogCard";
+import { categoryToSlug, resolveCategoryParam } from "@/lib/categories";
 
 type PostPreview = {
   slug: string;
@@ -13,6 +14,9 @@ type PostPreview = {
   category: string;
   tags: string[];
   readingTime: string;
+  series?: string;
+  part?: number;
+  partLabel?: string;
 };
 
 interface BlogFilterProps {
@@ -25,33 +29,40 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const rawTopic = searchParams.get("topic")?.trim() ?? "";
+  // Support both ?category=git-github (preferred) and legacy ?topic=...
+  const rawQuery =
+    searchParams.get("category")?.trim() ??
+    searchParams.get("topic")?.trim() ??
+    "";
 
   const matchedCategory = useMemo(() => {
-    if (!rawTopic) return "All";
-    const found = categories.find(
-      (cat) => cat.toLowerCase() === rawTopic.toLowerCase(),
-    );
-    return found ?? null;
-  }, [rawTopic, categories]);
+    if (!rawQuery) return null;
+    return resolveCategoryParam(rawQuery, categories);
+  }, [rawQuery, categories]);
 
-  const selectedCategory = matchedCategory ?? "All";
-  const isTagFilter = Boolean(rawTopic) && matchedCategory === null;
+  const isTagFilter = Boolean(rawQuery) && matchedCategory === null;
 
   const filtered = useMemo(() => {
-    if (!rawTopic) return posts;
+    if (!rawQuery) return posts;
 
     if (matchedCategory) {
-      return posts.filter((p) => p.category === matchedCategory);
+      const catPosts = posts.filter((p) => p.category === matchedCategory);
+
+      // Ascending Part Order (পর্ব ০১ → পর্ব ০৭) for Git & GitHub series
+      if (matchedCategory === "Git & GitHub") {
+        return [...catPosts].sort((a, b) => (a.part ?? 999) - (b.part ?? 999));
+      }
+
+      return catPosts;
     }
 
-    const lowerTopic = rawTopic.toLowerCase();
+    const lowerQuery = rawQuery.toLowerCase();
     return posts.filter(
       (p) =>
-        p.category.toLowerCase() === lowerTopic ||
-        p.tags.some((tag) => tag.toLowerCase() === lowerTopic),
+        p.category.toLowerCase() === lowerQuery ||
+        p.tags.some((tag) => tag.toLowerCase() === lowerQuery),
     );
-  }, [rawTopic, matchedCategory, posts]);
+  }, [rawQuery, matchedCategory, posts]);
 
   function selectCategory(cat: string) {
     if (cat === "All") {
@@ -60,7 +71,8 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
     }
 
     const params = new URLSearchParams(searchParams.toString());
-    params.set("topic", cat);
+    params.delete("topic");
+    params.set("category", categoryToSlug(cat));
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   }
 
@@ -75,10 +87,10 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            aria-pressed={!rawTopic || (selectedCategory === "All" && !isTagFilter)}
+            aria-pressed={!rawQuery}
             onClick={() => selectCategory("All")}
             className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
-              !rawTopic
+              !rawQuery
                 ? "border border-accent bg-accent text-white"
                 : "border border-border bg-surface-soft text-primary hover:bg-accent-soft hover:text-accent"
             }`}
@@ -86,28 +98,57 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
             সকল
           </button>
 
-          {categories.map((cat) => (
-            <button
-              type="button"
-              key={cat}
-              aria-pressed={matchedCategory === cat}
-              onClick={() => selectCategory(cat)}
-              className={`inline-flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
-                matchedCategory === cat
-                  ? "border border-accent bg-accent text-white"
-                  : "border border-border bg-surface-soft text-primary hover:bg-accent-soft hover:text-accent"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const isGitSeries = cat === "Git & GitHub";
+            const isSelected = matchedCategory === cat;
+
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => selectCategory(cat)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                  isSelected
+                    ? "border border-accent bg-accent text-white shadow-sm"
+                    : isGitSeries
+                      ? "border border-accent/40 bg-accent-soft text-accent hover:bg-accent hover:text-white"
+                      : "border border-border bg-surface-soft text-primary hover:bg-accent-soft hover:text-accent"
+                }`}
+              >
+                {isGitSeries ? <span aria-hidden="true">★</span> : null}
+                <span>{cat}</span>
+                {isGitSeries ? (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : "bg-accent text-white"
+                    }`}
+                  >
+                    Seminar
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
         </div>
+
+        {matchedCategory === "Git & GitHub" ? (
+          <p className="mt-4 text-sm text-muted">
+            UIU Developer Sub-Community সেমিনার সিরিজ: পোস্টগুলো{" "}
+            <strong className="font-semibold text-primary">
+              পর্ব ০১ থেকে পর্ব ০৭
+            </strong>{" "}
+            সিরিয়াল অনুযায়ী সাজানো হয়েছে।
+          </p>
+        ) : null}
 
         {isTagFilter ? (
           <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
             <span>
               টপিক ফিল্টার:{" "}
-              <strong className="font-semibold text-primary">{rawTopic}</strong>
+              <strong className="font-semibold text-primary">{rawQuery}</strong>
             </span>
             <button
               type="button"
@@ -133,6 +174,8 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
                 readingTime={post.readingTime}
                 href={`/blog/${post.slug}`}
                 tags={post.tags}
+                partLabel={post.partLabel}
+                featured={post.category === "Git & GitHub"}
               />
             ))}
           </div>

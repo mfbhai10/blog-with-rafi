@@ -278,6 +278,12 @@ export default function AboutPage() {
               >
                 ভিডিও দেখুন
               </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center rounded-full border border-border bg-surface-soft px-5 py-3 text-sm font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-accent-soft"
+              >
+                যোগাযোগ করুন →
+              </Link>
             </div>
           </div>
         </div>

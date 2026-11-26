@@ -121,3 +121,15 @@ samp {
     var(--font-code), ui-monospace, SFMono-Regular, Menlo, Monaco,
     "Roboto Mono", monospace;
 }
+
+/* Modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

@@ -3,6 +3,13 @@ import path from "path";
 import { cache } from "react";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import {
+  CATEGORY_ORDER,
+  CATEGORY_SLUG_MAP,
+  categoryToSlug,
+} from "@/lib/categories";
+
+export { CATEGORY_ORDER, CATEGORY_SLUG_MAP, categoryToSlug };
 
 // TypeScript interfaces
 export interface PostFrontmatter {
@@ -11,6 +18,10 @@ export interface PostFrontmatter {
   date: string;
   category: string;
   tags: string[];
+  series?: string;
+  part?: number;
+  partLabel?: string;
+  youtubeId?: string;
 }
 
 export interface Post extends PostFrontmatter {
@@ -97,19 +108,76 @@ export const getAllPosts = cache((): PostPreview[] => {
         description: post.description,
         date: post.date,
         category: post.category,
-        tags: post.tags,
+        tags: post.tags ?? [],
         readingTime: post.readingTime,
+        series: post.series,
+        part: post.part,
+        partLabel: post.partLabel,
+        youtubeId: post.youtubeId,
       };
 
       return preview;
     })
     .filter((post): post is PostPreview => post !== null);
 
-  // Sort by date (newest first)
+  // Sort by date (newest first), tie-break by part ascending
   return posts.sort((a, b) => {
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
+    const dateDiff = new Date(b.date).getTime() - new Date(a.date).getTime();
+    if (dateDiff !== 0) return dateDiff;
+    return (a.part ?? 999) - (b.part ?? 999);
   });
 });
+
+/**
+ * Order categories with Git & GitHub featured first, then standard order.
+ */
+export function getOrderedCategories(posts: PostPreview[]): string[] {
+  const present = new Set(posts.map((p) => p.category));
+  const ordered: string[] = [];
+
+  for (const cat of CATEGORY_ORDER) {
+    if (present.has(cat)) {
+      ordered.push(cat);
+      present.delete(cat);
+    }
+  }
+
+  for (const remaining of Array.from(present).sort()) {
+    ordered.push(remaining);
+  }
+
+  return ordered;
+}
+
+/**
+ * Get previous and next posts in the same series (ordered by ascending part).
+ */
+export function getAdjacentSeriesPosts(currentPost: Post): {
+  prev: PostPreview | null;
+  next: PostPreview | null;
+} {
+  if (!currentPost.series && currentPost.part === undefined) {
+    return { prev: null, next: null };
+  }
+
+  const seriesPosts = getAllPosts()
+    .filter((p) =>
+      currentPost.series
+        ? p.series === currentPost.series
+        : p.category === currentPost.category && p.part !== undefined,
+    )
+    .sort((a, b) => (a.part ?? 999) - (b.part ?? 999));
+
+  const index = seriesPosts.findIndex((p) => p.slug === currentPost.slug);
+  if (index === -1) {
+    return { prev: null, next: null };
+  }
+
+  return {
+    prev: index > 0 ? seriesPosts[index - 1] : null,
+    next: index < seriesPosts.length - 1 ? seriesPosts[index + 1] : null,
+  };
+}
 
 /**
  * Get posts by category
@@ -122,9 +190,7 @@ export function getPostsByCategory(category: string): PostPreview[] {
  * Get all unique categories
  */
 export function getAllCategories(): string[] {
-  const posts = getAllPosts();
-  const categories = new Set(posts.map((post) => post.category));
-  return Array.from(categories).sort();
+  return getOrderedCategories(getAllPosts());
 }
 
 /**

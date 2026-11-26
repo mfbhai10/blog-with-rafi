@@ -9,6 +9,8 @@ interface BlogCardProps {
   readingTime: string;
   href?: string;
   tags?: string[];
+  partLabel?: string;
+  featured?: boolean;
 }
 
 export default function BlogCard({
@@ -19,13 +21,26 @@ export default function BlogCard({
   readingTime,
   href = "#",
   tags = [],
+  partLabel,
+  featured = false,
 }: BlogCardProps) {
   const hasTags = tags.length > 0;
 
   return (
     <Link href={href} className="group block h-full">
-      <article className="flex h-full flex-col rounded-3xl border border-border bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md sm:p-6">
-        <div className="mb-3 flex items-center gap-2">
+      <article
+        className={`flex h-full flex-col rounded-3xl border bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 ${
+          featured
+            ? "border-accent/40 hover:border-accent"
+            : "border-border hover:border-primary/40"
+        }`}
+      >
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          {partLabel ? (
+            <span className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
+              {partLabel}
+            </span>
+          ) : null}
           <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent sm:text-sm">
             {category}
           </span>
@@ -38,7 +53,7 @@ export default function BlogCard({
         </p>
         {hasTags ? (
           <div className="mb-5 flex flex-wrap gap-2">
-            {tags.map((tag) => (
+            {tags.slice(0, 4).map((tag) => (
               <span
                 key={tag}
                 className="inline-flex rounded-full bg-surface-soft px-2.5 py-1 text-[11px] font-medium text-muted sm:text-xs"

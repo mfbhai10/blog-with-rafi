@@ -2,19 +2,17 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogFilter from "@/components/BlogFilter";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getOrderedCategories } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Dev Logs | Blog with Rafi",
   description:
-    "রাফি-র dev log, coding note, tutorial, আর শেখার journey-এর লেখা পড়ুন।",
+    "রাফির dev log, Git & GitHub সেমিনার সিরিজ, coding note, tutorial, আর শেখার journey-এর লেখা পড়ুন।",
 };
 
 export default function BlogPage() {
   const allPosts = getAllPosts();
-  const categories = Array.from(
-    new Set(allPosts.map((post) => post.category)),
-  ).sort();
+  const categories = getOrderedCategories(allPosts);
 
   return (
     <div className="w-full">
@@ -23,7 +21,7 @@ export default function BlogPage() {
           <div className="rounded-4xl border border-border bg-linear-to-br from-surface via-surface-soft/80 to-background p-6 shadow-sm sm:p-8 lg:p-10">
             <div className="max-w-3xl">
               <div className="mb-5 inline-flex items-center rounded-full border border-border bg-surface-soft px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-muted">
-                Blog archive
+                Blog archive · Open Learning Hub
               </div>
 
               <h1 className="font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl">
@@ -31,12 +29,8 @@ export default function BlogPage() {
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-                coding শেখার পথে আমার notes, tutorials, আর ছোট ছোট lesson।
-              </p>
-
-              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted sm:text-base">
-                এই পেজের সব লেখা content/blog থেকে সরাসরি আসে, তাই MDX file
-                বদলালে এখানেও আপডেট হয়ে যায়।
+                UIU সেমিনার সিরিজ, coding শেখার পথে আমার notes, tutorials, আর
+                ছোট ছোট practical lesson।
               </p>
             </div>
 
@@ -46,7 +40,7 @@ export default function BlogPage() {
                   মোট পোস্ট
                 </p>
                 <p className="mt-2 text-2xl font-bold text-primary">
-                  {allPosts.length}
+                  {new Intl.NumberFormat("bn-BD").format(allPosts.length)}
                 </p>
               </div>
               <div className="rounded-2xl border border-border bg-background/80 p-4">
@@ -54,7 +48,7 @@ export default function BlogPage() {
                   ক্যাটাগরি
                 </p>
                 <p className="mt-2 text-2xl font-bold text-primary">
-                  {categories.length}
+                  {new Intl.NumberFormat("bn-BD").format(categories.length)}
                 </p>
               </div>
               <div className="rounded-2xl border border-border bg-background/80 p-4">
@@ -62,7 +56,7 @@ export default function BlogPage() {
                   ফোকাস
                 </p>
                 <p className="mt-2 text-base font-semibold text-primary">
-                  সহজ, পরিষ্কার, practical লেখা
+                  Git &amp; GitHub A-Z, Web, AI &amp; DSA
                 </p>
               </div>
             </div>

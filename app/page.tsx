@@ -2,36 +2,25 @@ import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import BlogCard from "@/components/BlogCard";
 import TopicPill from "@/components/TopicPill";
-import VideoCard from "@/components/VideoCard";
-import { getAllPosts } from "@/lib/posts";
-
-const videoPreviews = [
-  {
-    title: "HTML & CSS Layouts যা সত্যিই কাজ করে",
-    description:
-      "responsive layout, spacing system, আর ছোট ছোট CSS decision দিয়ে page কেমন polished হয়, সেটা দেখো।",
-    category: "HTML & CSS",
-    youtubeId: "G3e-cpL7ofc",
-  },
-  {
-    title: "React Component আর State সহজভাবে",
-    description:
-      "component thinking, props, state, আর React code maintain করার সহজ pattern।",
-    category: "React",
-    youtubeId: "ysz5S6PUM-U",
-  },
-  {
-    title: "Beginners-এর জন্য Next.js App Router Basics",
-    description:
-      "page, layout, আর server component নিয়ে focused guide, যাতে modern Next.js app confidently বানাতে পারো।",
-    category: "Next.js",
-    youtubeId: "HusT8K5zIJw",
-  },
-];
+import HomeVideoSection from "@/components/HomeVideoSection";
+import { categoryToSlug } from "@/lib/categories";
+import { getAllPosts, getOrderedCategories } from "@/lib/posts";
+import { pinnedHomeVideos } from "@/lib/videos";
 
 export default function HomePage() {
   const allPosts = getAllPosts();
-  const latestPosts = allPosts.slice(0, 3);
+
+  // Highlight starting posts of the Git & GitHub seminar series + latest non-series post
+  const gitStarterPosts = allPosts
+    .filter((post) => post.category === "Git & GitHub")
+    .sort((a, b) => (a.part ?? 999) - (b.part ?? 999))
+    .slice(0, 2);
+
+  const otherRecentPosts = allPosts.filter(
+    (post) => post.category !== "Git & GitHub",
+  );
+
+  const latestPosts = [...gitStarterPosts, ...otherRecentPosts].slice(0, 3);
 
   const categoryCounts = new Map<string, number>();
   for (const post of allPosts) {
@@ -40,14 +29,17 @@ export default function HomePage() {
       (categoryCounts.get(post.category) ?? 0) + 1,
     );
   }
-  const topics = Array.from(categoryCounts.entries())
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const orderedCategories = getOrderedCategories(allPosts);
+  const topics = orderedCategories.map((name) => ({
+    name,
+    count: categoryCounts.get(name) ?? 0,
+    featured: name === "Git & GitHub",
+  }));
 
   return (
     <div className="w-full">
-      <section className="relative overflow-hidden px-6 py-16 sm:py-20 lg:py-28">
-
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden px-6 py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)] lg:gap-10">
           <div className="relative">
             <div className="mb-5 inline-flex items-center rounded-full border border-border bg-surface/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-muted shadow-sm backdrop-blur">
@@ -77,19 +69,16 @@ export default function HomePage() {
               >
                 ভিডিও দেখুন
               </Link>
-              <a
-                href="https://mfr-portfolio.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/portfolio"
                 className="inline-flex items-center justify-center rounded-full border border-border bg-transparent px-6 py-3.5 text-sm font-semibold text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary sm:px-7 sm:text-base"
               >
                 পোর্টফোলিও দেখুন
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-4 -z-10 rounded-4xl bg-linear-to-br from-primary/15 via-transparent to-accent/15 blur-2xl" />
             <div className="rounded-[1.75rem] border border-border bg-surface/85 p-5 shadow-md backdrop-blur sm:p-6 lg:p-7">
               <div className="mb-5 flex items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
@@ -140,12 +129,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:px-6 sm:py-20">
+      {/* 2. Featured Seminar Series Banner */}
+      <section className="px-4 pb-8 pt-2 sm:px-6 sm:pb-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="relative overflow-hidden rounded-4xl border border-accent/40 bg-linear-to-br from-primary/10 via-surface to-accent/15 p-6 shadow-md sm:p-8 lg:p-10">
+            <div className="max-w-4xl">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                <span aria-hidden="true">★</span>
+                <span>UIU DEVELOPERS HUB-COMMUNITY SEMINAR SPECIAL</span>
+              </div>
+
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-primary sm:text-3xl lg:text-4xl">
+                Git &amp; GitHub A-Z: Basic to Advance (সম্পূর্ণ বাংলা গাইড ও
+                ভিডিও সিরিজ)
+              </h2>
+
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-text-primary/85 sm:text-base sm:leading-8">
+                UIU Innovation Hub-এ অনুষ্ঠিত সেমিনারের অফিশিয়াল লার্নিং
+                রিসোর্স — একদম শুরু থেকে প্রফেশনাল ভার্সন কন্ট্রোল, ব্রাঞ্চিং,
+                পুল রিকোয়েস্ট এবং টিম কলাবোরেশন শিখুন ধাপে ধাপে।
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
+                <Link
+                  href="/blog?category=git-github"
+                  className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <span>সিরিজটি পড়ুন</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  href="/videos?category=git-github"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-primary shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
+                >
+                  <span>ভিডিও প্লেলিস্ট দেখুন</span>
+                  <span aria-hidden="true">▶</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Latest Dev Logs */}
+      <section className="px-4 py-14 sm:px-6 sm:py-18">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-4xl border border-border bg-linear-to-br from-background via-surface-soft/60 to-background p-6 sm:p-8 lg:p-10">
             <SectionTitle
               title="সর্বশেষ Dev Log"
-              description="আমার শেখার journey থেকে সাম্প্রতিক লেখা।"
+              description="Git & GitHub সেমিনার সিরিজ এবং আমার শেখার journey থেকে সাম্প্রতিক লেখা।"
             />
 
             <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -159,6 +191,8 @@ export default function HomePage() {
                   readingTime={post.readingTime}
                   href={`/blog/${post.slug}`}
                   tags={post.tags}
+                  partLabel={post.partLabel}
+                  featured={post.category === "Git & GitHub"}
                 />
               ))}
             </div>
@@ -175,6 +209,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 4. Browse by Topic */}
       <section className="bg-surface px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
@@ -196,7 +231,8 @@ export default function HomePage() {
                     key={topic.name}
                     label={topic.name}
                     count={topic.count}
-                    href={`/blog?topic=${encodeURIComponent(topic.name)}`}
+                    featured={topic.featured}
+                    href={`/blog?category=${encodeURIComponent(categoryToSlug(topic.name))}`}
                   />
                 ))}
               </div>
@@ -205,25 +241,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 5. Video Learning Glimpse (Pinned first 3 Git & GitHub demo cards) */}
       <section className="bg-surface-soft px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-4xl border border-border bg-background/75 p-6 sm:p-8 lg:p-10">
             <SectionTitle
               title="ভিডিও শেখার ঝলক"
-              description="চোখে দেখা tutorials আর live coding session থেকে বাছাই করা কিছু video।"
+              description="Git & GitHub সেমিনার সিরিজের প্রথম ৩টি পর্ব — প্লে করুন অথবা সরাসরি নোট পড়ুন।"
             />
 
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {videoPreviews.map((video) => (
-                <VideoCard
-                  key={video.youtubeId}
-                  title={video.title}
-                  description={video.description}
-                  category={video.category}
-                  youtubeId={video.youtubeId}
-                />
-              ))}
-            </div>
+            <HomeVideoSection videos={pinnedHomeVideos} />
 
             <div className="mt-8 flex justify-center">
               <Link
@@ -237,6 +264,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 6. Portfolio Preview */}
       <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-4xl border border-border bg-linear-to-br from-primary/10 via-surface to-accent/10 p-6 sm:p-8 lg:p-10">
@@ -251,14 +279,22 @@ export default function HomePage() {
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
                   আমি কী কী বানিয়েছি আর কোন project-এ কাজ করেছি, একবার দেখে নাও।
                 </p>
-                <a
-                  href="https://mfr-portfolio.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-surface shadow-md shadow-primary/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  পোর্টফোলিও দেখুন
-                </a>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href="/portfolio"
+                    className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-surface shadow-md shadow-primary/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    প্রজেক্ট শোকেস দেখুন
+                  </Link>
+                  <a
+                    href="https://mfr-portfolio.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-primary transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-soft"
+                  >
+                    লাইভ পোর্টফোলিও ↗
+                  </a>
+                </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -286,6 +322,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 7. About Preview */}
       <section className="bg-background px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] lg:items-start">

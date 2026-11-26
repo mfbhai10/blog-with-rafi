@@ -5,6 +5,7 @@ export default function Footer() {
     { label: "হোম", href: "/" },
     { label: "ব্লগ", href: "/blog" },
     { label: "ভিডিও", href: "/videos" },
+    { label: "পোর্টফোলিও", href: "/portfolio" },
     { label: "আমার সম্পর্কে", href: "/about" },
     { label: "যোগাযোগ", href: "/contact" },
   ];

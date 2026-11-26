@@ -1,0 +1,53 @@
+---
+title: "পর্ব ০৬: Open Source ও টিম কলাবোরেশন — Fork, Pull Request (PR) এবং Code Review"
+description: "অন্যের GitHub রিপোজিটরি Fork করে পরিবর্তন আনা, প্রফেশনাল Pull Request (PR) খোলা এবং Code Review ফিডব্যাক হ্যান্ডেল করার বাস্তব গাইড।"
+date: "2026-11-25"
+category: "Git & GitHub"
+tags: ["Open Source", "Pull Request", "Fork", "Code Review", "UIU Seminar"]
+series: "Git & GitHub A-Z সিরিজ"
+part: 6
+partLabel: "পর্ব ০৬"
+youtubeId: "DEMO_VIDEO_ID"
+---
+
+## টিম ও Open Source কলাবোরেশন কীভাবে চলে?
+
+যখন তুমি কোনো কোম্পানির প্রজেক্ট বা Open Source রিপোজিটরিতে অবদান রাখতে চাও, তখন সরাসরি মূল রিপোজিটরিতে push করার অনুমতি থাকে না। তখন আমরা **Fork & Pull Request** ওয়ার্কফ্লো অনুসরণ করি।
+
+## ১. Fork এবং Clone করা
+
+1. মূল GitHub রিপোজিটরির ওপরে ডানদিকে **Fork** বাটনে ক্লিক করে নিজের অ্যাকাউন্টে একটি কপি তৈরি করো।
+2. নিজের Fork করা রিপোজিটরিটি কম্পিউটারে clone করো এবং মূল রিপোজিটরিকে `upstream` হিসেবে যুক্ত করো:
+
+```bash
+git clone git@github.com:your-username/open-source-repo.git
+cd open-source-repo
+git remote add upstream git@github.com:original-owner/open-source-repo.git
+```
+
+## ২. মূল প্রজেক্টের সাথে Sync রাখা
+
+কাজ শুরুর আগে সবসময় `upstream` থেকে লেটেস্ট কোড নিয়ে নাও:
+
+```bash
+git fetch upstream
+git switch main
+git merge upstream/main
+```
+
+## ৩. নতুন ব্রাঞ্চে পরিবর্তন ও Pull Request (PR)
+
+```bash
+git switch -c fix/typo-in-docs
+# পরিবর্তন করার পর
+git add .
+git commit -m "docs: fix typo in setup guide"
+git push -u origin fix/typo-in-docs
+```
+
+এরপর GitHub-এ গিয়ে **Compare & pull request** বাটনে ক্লিক করে সুন্দর শিরোনাম, পরিবর্তনগুলোর সংক্ষিপ্ত বিবরণ (এবং UI পরিবর্তন হলে স্ক্রিনশট) দিয়ে PR সাবমিট করো।
+
+## Code Review টিপস
+
+- PR সবসময় ছোট ও নির্দিষ্ট কাজের ওপর সীমাবদ্ধ রাখো।
+- রিভিউয়ার কোনো পরিবর্তনের পরামর্শ দিলে নতুন commit করে একই ব্রাঞ্চে push করলেই PR স্বয়ংক্রিয়ভাবে আপডেট হয়ে যাবে।

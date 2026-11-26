@@ -4,8 +4,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import CodeBlock from "@/components/CodeBlock";
 import { formatDate } from "@/lib/date";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/posts";
+import {
+  getAdjacentSeriesPosts,
+  getAllPostSlugs,
+  getPostBySlug,
+} from "@/lib/posts";
+import {
+  getYoutubeEmbedUrl,
+  getYoutubeWatchUrl,
+  resolveYoutubeId,
+} from "@/lib/videos";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -53,19 +63,35 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getPostOrNotFound(slug);
   const hasTags = post.tags.length > 0;
+  const { prev, next } = getAdjacentSeriesPosts(post);
+  const hasVideo = Boolean(post.youtubeId);
+  const { isDemo } = resolveYoutubeId(post.youtubeId);
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-20">
       <article className="mx-auto max-w-3xl">
         <div className="relative overflow-hidden rounded-4xl border border-border bg-linear-to-br from-surface via-surface-soft/80 to-background p-6 shadow-sm sm:p-8 lg:p-10">
           <Link
-            href="/blog"
+            href={
+              post.category === "Git & GitHub"
+                ? "/blog?category=git-github"
+                : "/blog"
+            }
             className="inline-flex items-center text-sm font-medium text-accent transition-colors duration-300 hover:text-primary"
           >
             ← সব পোস্টে ফিরে যান
           </Link>
 
           <header className="mt-6">
+            {post.series || post.partLabel ? (
+              <div className="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent">
+                <span aria-hidden="true">★</span>
+                <span>
+                  {[post.series, post.partLabel].filter(Boolean).join(" • ")}
+                </span>
+              </div>
+            ) : null}
+
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
               <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 font-medium text-accent">
                 {post.category}
@@ -74,7 +100,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>{post.readingTime}</span>
             </div>
 
-            <h1 className="mt-5 font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-heading text-3xl font-bold tracking-tight text-primary sm:text-4xl lg:text-5xl">
               {post.title}
             </h1>
 
@@ -97,7 +123,60 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </header>
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl rounded-4xl border border-border bg-surface p-6 shadow-sm sm:p-8 lg:p-10">
+        {/* Embedded YouTube Video Section */}
+        {hasVideo ? (
+          <section
+            aria-label="ভিডিও টিউটোরিয়াল"
+            className="mt-8 rounded-4xl border border-border bg-surface p-5 shadow-sm sm:p-7"
+          >
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">
+                  ভিডিও গাইড
+                </span>
+                {isDemo ? (
+                  <span className="inline-flex rounded-full border border-border bg-surface-soft px-2.5 py-0.5 text-[11px] font-medium text-muted">
+                    Demo Embed Placeholder
+                  </span>
+                ) : null}
+              </div>
+              {post.partLabel ? (
+                <span className="text-xs font-semibold text-muted">
+                  {post.partLabel}
+                </span>
+              ) : null}
+            </div>
+
+            <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-slate-950">
+              <iframe
+                src={getYoutubeEmbedUrl(post.youtubeId, false)}
+                title={post.title}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="block h-full w-full border-0"
+              />
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-muted sm:text-sm">
+                এই পর্বের প্র্যাকটিক্যাল ডেমো ওয়েবসাইটের ভেতরেই দেখতে পারো।
+              </p>
+              <a
+                href={getYoutubeWatchUrl(post.youtubeId)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-primary-hover sm:text-sm"
+              >
+                <span>YouTube-এ সরাসরি দেখুন</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </section>
+        ) : null}
+
+        <div className="mx-auto mt-8 max-w-3xl rounded-4xl border border-border bg-surface p-6 shadow-sm sm:p-8 lg:p-10">
           <div className="blog-article text-[17px] leading-8 text-text-primary sm:text-lg sm:leading-9">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
@@ -197,7 +276,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
                   return (
                     <code
-                      className="block overflow-x-auto rounded-3xl bg-code-bg px-5 py-4 font-mono text-sm leading-7 text-text-primary"
+                      className="block overflow-x-auto rounded-3xl bg-code-bg py-5 pl-5 pr-24 font-mono text-sm leading-7 text-text-primary"
                       {...props}
                     >
                       {children}
@@ -205,12 +284,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   );
                 },
                 pre: ({ children, ...props }) => (
-                  <pre
-                    className="my-6 overflow-x-auto rounded-3xl border border-border bg-code-bg p-0"
-                    {...props}
-                  >
-                    {children}
-                  </pre>
+                  <CodeBlock {...props}>{children}</CodeBlock>
                 ),
                 hr: (props) => (
                   <hr className="my-10 border-border" {...props} />
@@ -235,6 +309,44 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </ReactMarkdown>
           </div>
         </div>
+
+        {/* Previous / Next Episode Navigation */}
+        {prev || next ? (
+          <nav
+            aria-label="পর্ব নেভিগেশন"
+            className="mt-8 grid gap-4 sm:grid-cols-2"
+          >
+            {prev ? (
+              <Link
+                href={`/blog/${prev.slug}`}
+                className="group flex flex-col rounded-3xl border border-border bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  ← আগের পর্ব
+                </span>
+                <span className="mt-2 font-heading text-base font-semibold text-primary transition-colors group-hover:text-accent line-clamp-2">
+                  {prev.title}
+                </span>
+              </Link>
+            ) : (
+              <div />
+            )}
+
+            {next ? (
+              <Link
+                href={`/blog/${next.slug}`}
+                className="group flex flex-col rounded-3xl border border-border bg-surface p-5 text-right shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+                  পরবর্তী পর্ব →
+                </span>
+                <span className="mt-2 font-heading text-base font-semibold text-primary transition-colors group-hover:text-accent line-clamp-2">
+                  {next.title}
+                </span>
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
       </article>
     </div>
   );

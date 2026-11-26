@@ -1,0 +1,61 @@
+---
+title: "পর্ব ০২: Git ইনস্টলেশন, কনফিগারেশন এবং প্রথম রিপোজিটরি (init, status, add, commit)"
+description: "কম্পিউটারে Git সেটআপ, গ্লোবাল ইউজার কনফিগারেশন এবং git init, status, add, commit ব্যবহার করে প্রথম রিপোজিটরি তৈরির সম্পূর্ণ গাইড।"
+date: "2026-11-21"
+category: "Git & GitHub"
+tags: ["Git", "git init", "git commit", "CLI", "UIU Seminar"]
+series: "Git & GitHub A-Z সিরিজ"
+part: 2
+partLabel: "পর্ব ০২"
+youtubeId: "DEMO_VIDEO_ID"
+---
+
+## ১. Git ইনস্টলেশন ও প্রথম সেটআপ
+
+Windows-এ **Git for Windows**, macOS-এ **Homebrew** (`brew install git`), এবং Linux-এ `sudo apt install git` দিয়ে সহজেই Git ইনস্টল করা যায়।
+
+ইনস্টল করার পর প্রথম কাজ হলো Git-কে জানানো তুমি কে—কারণ প্রতিটি commit-এ লেখকের নাম ও ইমেইল যুক্ত থাকে:
+
+```bash
+git config --global user.name "Mutasim Fuad Rafi"
+git config --global user.email "your-email@example.com"
+git config --global init.defaultBranch main
+```
+
+কনফিগারেশন ঠিকমতো সেট হয়েছে কি না যাচাই করতে:
+
+```bash
+git config --list
+```
+
+## ২. প্রথম Git রিপোজিটরি তৈরি (`git init`)
+
+একটি নতুন প্রজেক্ট ফোল্ডার তৈরি করে সেটিকে Git রিপোজিটরি হিসেবে ইনিশিয়ালাইজ করি:
+
+```bash
+mkdir my-first-repo
+cd my-first-repo
+git init
+```
+
+এতে ফোল্ডারের ভেতরে একটি গোপন `.git` ডিরেক্টরি তৈরি হবে, যেখানে তোমার পুরো প্রজেক্টের ভার্সন হিস্ট্রি জমা থাকবে।
+
+## ৩. Git-এর ৩টি মূল ধাপ (Three-Stage Workflow)
+
+Git-এ কোড সেভ করার প্রক্রিয়া তিনটি ধাপে কাজ করে:
+
+1. **Working Directory**: যেখানে তুমি কোড এডিট করছ।
+2. **Staging Area (`git add`)**: যে ফাইলগুলো পরবর্তী snapshot-এ রাখতে চাও।
+3. **Repository (`git commit`)**: স্থায়ীভাবে হিস্ট্রিতে সেভ করা।
+
+```bash
+echo "# My First Project" > README.md
+git status
+git add README.md
+git commit -m "docs: add initial README"
+```
+
+## গুরুত্বপূর্ণ টিপস
+
+- সবসময় অর্থপূর্ণ commit message লেখো (যেমন `feat: add login form` বা `fix: resolve navbar overlap`)।
+- কোনো ফাইল ট্র্যাক করতে ভুল হলো কি না দেখতে বারবার `git status` ব্যবহার করো।
