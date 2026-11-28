@@ -11,6 +11,7 @@ interface BlogCardProps {
   tags?: string[];
   partLabel?: string;
   featured?: boolean;
+  completed?: boolean;
 }
 
 export default function BlogCard({
@@ -23,6 +24,7 @@ export default function BlogCard({
   tags = [],
   partLabel,
   featured = false,
+  completed = false,
 }: BlogCardProps) {
   const hasTags = tags.length > 0;
 
@@ -30,9 +32,11 @@ export default function BlogCard({
     <Link href={href} className="group block h-full">
       <article
         className={`flex h-full flex-col rounded-3xl border bg-surface p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6 ${
-          featured
-            ? "border-accent/40 hover:border-accent"
-            : "border-border hover:border-primary/40"
+          completed
+            ? "border-success/50 hover:border-success"
+            : featured
+              ? "border-accent/40 hover:border-accent"
+              : "border-border hover:border-primary/40"
         }`}
       >
         <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -44,6 +48,11 @@ export default function BlogCard({
           <span className="inline-flex rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent sm:text-sm">
             {category}
           </span>
+          {completed ? (
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success">
+              ✓ সম্পন্ন
+            </span>
+          ) : null}
         </div>
         <h3 className="mb-2 text-lg font-semibold tracking-tight text-primary line-clamp-2 transition-colors duration-300 group-hover:text-accent sm:text-xl">
           {title}

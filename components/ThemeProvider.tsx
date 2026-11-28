@@ -11,7 +11,7 @@ export default function ThemeProvider({ children }: Props) {
   return (
     <NextThemeProvider
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="dark"
       enableSystem={true}
       disableTransitionOnChange={false}
       enableColorScheme={false}

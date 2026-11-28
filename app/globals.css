@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Design tokens — Midnight Developer + Purple Accent */
+/* Design tokens — Midnight Developer + Purple Accent + Gamification Semantic Tokens */
 :root {
   --background: #f8fafc;
   --surface: #ffffff;
@@ -14,6 +14,13 @@
   --accent-soft: #f3e8ff;
   --code-bg: #f1f5f9;
 
+  /* Gamification Semantic Colors (Light Mode High Contrast) */
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --success-glow: rgba(5, 150, 105, 0.22);
+  --gold: #d97706;
+  --gold-soft: rgba(217, 119, 6, 0.14);
+
   --radius-sm: 8px;
   --radius-md: 12px;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
@@ -23,17 +30,24 @@
 
 /* Dark theme toggled via the .dark class on the document root */
 .dark {
-  --background: #020617;
-  --surface: #0f172a;
-  --surface-soft: #111827;
+  --background: #060913;
+  --surface: #0f1629;
+  --surface-soft: #131b31;
   --text-primary: #f8fafc;
   --text-muted: #94a3b8;
-  --border: #1e293b;
+  --border: rgba(148, 163, 184, 0.16);
   --primary: #60a5fa;
   --primary-hover: #93c5fd;
-  --accent: #a78bfa;
-  --accent-soft: #2e1065;
-  --code-bg: #111827;
+  --accent: #8b5cf6;
+  --accent-soft: rgba(139, 92, 246, 0.18);
+  --code-bg: #0b101e;
+
+  /* Gamification Semantic Colors (Dark Mode) */
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --success-glow: rgba(16, 185, 129, 0.25);
+  --gold: #f59e0b;
+  --gold-soft: rgba(245, 158, 11, 0.16);
   color-scheme: dark;
 }
 
@@ -51,6 +65,10 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-code-bg: var(--code-bg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
   --font-sans: var(--font-body);
   --font-body: var(--font-body);
   --font-heading: var(--font-heading);
@@ -70,6 +88,10 @@
 
   .animate-pulse-soft {
     animation: pulse-soft 12s ease-in-out infinite;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 }
 
@@ -96,6 +118,21 @@
   }
 }
 
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
 html {
   min-height: 100%;
   background-color: var(--background);
@@ -107,9 +144,28 @@ body {
   min-height: 100vh;
   background-color: var(--background);
   color: var(--text-primary);
-  font-family: var(--font-body), Inter, Arial, Helvetica, sans-serif;
+  font-family:
+    var(--font-body),
+    var(--font-bengali),
+    Inter,
+    Arial,
+    Helvetica,
+    sans-serif;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family:
+    var(--font-heading),
+    var(--font-bengali),
+    "Space Grotesk",
+    ui-sans-serif,
+    system-ui;
 }
 
 /* Code blocks use code font variable */
@@ -120,6 +176,32 @@ samp {
   font-family:
     var(--font-code), ui-monospace, SFMono-Regular, Menlo, Monaco,
     "Roboto Mono", monospace;
+}
+
+/* Semantic <progress> bar styling (separate vendor pseudo-elements) */
+progress.bwr-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  border-radius: 1e5px;
+  background: var(--surface-soft);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.14);
+}
+
+progress.bwr-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.bwr-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: 1e5px;
+  transition: inline-size 0.35s ease;
+}
+
+progress.bwr-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: 1e5px;
+  transition: inline-size 0.35s ease;
 }
 
 /* Modal dialog scroll containment & backdrop */

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef } from "react";
+import { useGamification } from "@/components/GamificationProvider";
 import {
   getYoutubeEmbedUrl,
   getYoutubeWatchUrl,
@@ -17,6 +18,7 @@ interface VideoModalProps {
 export default function VideoModal({ video, onClose }: VideoModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const { markVideoWatched } = useGamification();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -151,6 +153,7 @@ export default function VideoModal({ video, onClose }: VideoModalProps) {
                 href={getYoutubeWatchUrl(video.youtubeId)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => markVideoWatched(video.blogSlug)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-primary-hover sm:text-sm"
               >
                 <span>YouTube-এ দেখুন</span>

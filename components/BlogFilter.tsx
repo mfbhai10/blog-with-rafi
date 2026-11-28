@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import SectionTitle from "@/components/SectionTitle";
 import BlogCard from "@/components/BlogCard";
+import LearningPathRoadmap from "@/components/LearningPathRoadmap";
+import { useGamification } from "@/components/GamificationProvider";
 import { categoryToSlug, resolveCategoryParam } from "@/lib/categories";
 
 type PostPreview = {
@@ -28,6 +30,9 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  const { isHydrated, isEpisodeCompleted } = useGamification();
+
+  const [gitViewMode, setGitViewMode] = useState<"path" | "grid">("path");
 
   // Support both ?category=git-github (preferred) and legacy ?topic=...
   const rawQuery =
@@ -41,9 +46,17 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
   }, [rawQuery, categories]);
 
   const isTagFilter = Boolean(rawQuery) && matchedCategory === null;
+  const isGitCategory = matchedCategory === "Git & GitHub";
 
   const filtered = useMemo(() => {
-    if (!rawQuery) return posts;
+    if (!rawQuery) {
+      // Show non-series newest posts + Git & GitHub posts in ascending part order (part 1 -> 7)
+      const gitPosts = posts
+        .filter((p) => p.category === "Git & GitHub")
+        .sort((a, b) => (a.part ?? 999) - (b.part ?? 999));
+      const otherPosts = posts.filter((p) => p.category !== "Git & GitHub");
+      return [...gitPosts, ...otherPosts];
+    }
 
     if (matchedCategory) {
       const catPosts = posts.filter((p) => p.category === matchedCategory);
@@ -79,10 +92,46 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
   return (
     <div className="space-y-8">
       <div className="rounded-4xl border border-border bg-surface px-5 py-6 shadow-sm sm:px-6 sm:py-7">
-        <SectionTitle
-          title="ক্যাটাগরি"
-          description="নীচ থেকে একটা ক্যাটাগরি সিলেক্ট করে পোস্ট ফিল্টার করুন।"
-        />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <SectionTitle
+            title="ক্যাটাগরি"
+            description="নীচ থেকে একটা ক্যাটাগরি সিলেক্ট করে পোস্ট ফিল্টার করুন।"
+          />
+
+          {/* View Switcher (পাথ / গ্রিড) for Git & GitHub Learning Path */}
+          {isGitCategory ? (
+            <div
+              role="group"
+              aria-label="ভিউ মোড পরিবর্তন করুন"
+              className="inline-flex self-start rounded-full border border-border bg-surface-soft p-1"
+            >
+              <button
+                type="button"
+                aria-pressed={gitViewMode === "path"}
+                onClick={() => setGitViewMode("path")}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  gitViewMode === "path"
+                    ? "bg-accent text-white shadow-sm"
+                    : "text-muted hover:text-text-primary"
+                }`}
+              >
+                🧭 পাথ ভিউ
+              </button>
+              <button
+                type="button"
+                aria-pressed={gitViewMode === "grid"}
+                onClick={() => setGitViewMode("grid")}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+                  gitViewMode === "grid"
+                    ? "bg-accent text-white shadow-sm"
+                    : "text-muted hover:text-text-primary"
+                }`}
+              >
+                ⊞ গ্রিড ভিউ
+              </button>
+            </div>
+          ) : null}
+        </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -134,13 +183,13 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
           })}
         </div>
 
-        {matchedCategory === "Git & GitHub" ? (
+        {isGitCategory ? (
           <p className="mt-4 text-sm text-muted">
             UIU Developer Sub-Community সেমিনার সিরিজ: পোস্টগুলো{" "}
-            <strong className="font-semibold text-primary">
+            <strong className="font-semibold text-text-primary">
               পর্ব ০১ থেকে পর্ব ০৭
             </strong>{" "}
-            সিরিয়াল অনুযায়ী সাজানো হয়েছে।
+            ক্রমানুসারে (Ascending Part Order) সাজানো হয়েছে।
           </p>
         ) : null}
 
@@ -161,30 +210,38 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
         ) : null}
       </div>
 
-      <div>
-        {filtered.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((post) => (
-              <BlogCard
-                key={post.slug}
-                title={post.title}
-                description={post.description}
-                category={post.category}
-                date={post.date}
-                readingTime={post.readingTime}
-                href={`/blog/${post.slug}`}
-                tags={post.tags}
-                partLabel={post.partLabel}
-                featured={post.category === "Git & GitHub"}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-4xl border border-dashed border-border bg-surface-soft py-12 text-center">
-            <p className="text-muted">এই ক্যাটাগরিতে কোনো পোস্ট পাওয়া যায়নি।</p>
-          </div>
-        )}
-      </div>
+      {/* Duolingo Learning Path View vs Standard Card Grid */}
+      {isGitCategory && gitViewMode === "path" ? (
+        <LearningPathRoadmap />
+      ) : (
+        <div>
+          {filtered.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {filtered.map((post) => (
+                <BlogCard
+                  key={post.slug}
+                  title={post.title}
+                  description={post.description}
+                  category={post.category}
+                  date={post.date}
+                  readingTime={post.readingTime}
+                  href={`/blog/${post.slug}`}
+                  tags={post.tags}
+                  partLabel={post.partLabel}
+                  featured={post.category === "Git & GitHub"}
+                  completed={isHydrated && isEpisodeCompleted(post.slug)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-4xl border border-dashed border-border bg-surface-soft py-12 text-center">
+              <p className="text-muted">
+                এই ক্যাটাগরিতে কোনো পোস্ট পাওয়া যায়নি।
+              </p>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

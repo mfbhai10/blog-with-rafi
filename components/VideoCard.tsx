@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useGamification } from "@/components/GamificationProvider";
 import {
   getYoutubeEmbedUrl,
   getYoutubeWatchUrl,
@@ -16,10 +17,13 @@ interface VideoCardProps {
 
 export default function VideoCard({ video, onPlay }: VideoCardProps) {
   const [inlinePlaying, setInlinePlaying] = useState(false);
+  const { isHydrated, isVideoWatched, markVideoWatched } = useGamification();
   const { isDemo } = resolveYoutubeId(video.youtubeId);
   const isGitSeries = video.category === "Git & GitHub";
+  const watched = isHydrated && isVideoWatched(video.blogSlug);
 
   function handlePlay() {
+    markVideoWatched(video.blogSlug);
     if (onPlay) {
       onPlay(video);
       return;
@@ -27,8 +31,18 @@ export default function VideoCard({ video, onPlay }: VideoCardProps) {
     setInlinePlaying(true);
   }
 
+  function handleExternalWatch() {
+    markVideoWatched(video.blogSlug);
+  }
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md">
+    <article
+      className={`group flex h-full flex-col overflow-hidden rounded-3xl border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
+        watched
+          ? "border-success/50 hover:border-success"
+          : "border-border hover:border-primary/40"
+      }`}
+    >
       {/* Branded SVG/CSS Thumbnail Card or Inline iFrame fallback */}
       <div className="relative aspect-video overflow-hidden border-b border-border bg-surface-soft">
         {inlinePlaying && !onPlay ? (
@@ -81,7 +95,7 @@ export default function VideoCard({ video, onPlay }: VideoCardProps) {
               )}
             </svg>
 
-            {/* Top badges */}
+            {/* Top badges + Watched Status Badge */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 {video.partLabel ? (
@@ -94,7 +108,11 @@ export default function VideoCard({ video, onPlay }: VideoCardProps) {
                 </span>
               </div>
 
-              {isDemo ? (
+              {watched ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                  ✓ সম্পন্ন
+                </span>
+              ) : isDemo ? (
                 <span className="inline-flex rounded-full border border-white/15 bg-slate-900/70 px-2 py-0.5 text-[10px] font-medium text-slate-300">
                   Demo
                 </span>
@@ -116,7 +134,7 @@ export default function VideoCard({ video, onPlay }: VideoCardProps) {
                 </svg>
               </span>
               <span className="text-xs font-semibold text-white">
-                প্লে করতে ক্লিক করুন
+                {watched ? "আবার দেখুন" : "প্লে করতে ক্লিক করুন"}
               </span>
             </span>
 
@@ -139,6 +157,11 @@ export default function VideoCard({ video, onPlay }: VideoCardProps) {
           <span className="inline-flex rounded-full bg-accent-soft px-3 py-0.5 text-[11px] font-medium text-accent sm:text-xs">
             {video.category}
           </span>
+          {watched ? (
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-0.5 text-[11px] font-semibold text-success">
+              ✓ সম্পন্ন
+            </span>
+          ) : null}
         </div>
 
         <h3 className="mb-2 text-base font-semibold tracking-tight text-primary line-clamp-2 transition-colors duration-300 group-hover:text-accent sm:text-lg">
@@ -171,6 +194,7 @@ export default function VideoCard({ video, onPlay }: VideoCardProps) {
             href={getYoutubeWatchUrl(video.youtubeId)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleExternalWatch}
             className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-soft px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-primary/40 hover:bg-accent-soft hover:text-accent"
           >
             <span>YouTube-এ দেখুন</span>

@@ -150,6 +150,26 @@ export function getOrderedCategories(posts: PostPreview[]): string[] {
 }
 
 /**
+ * Get ordered series episodes for the Git & GitHub learning path.
+ */
+export const getSeriesEpisodes = cache(() => {
+  return getAllPosts()
+    .filter((post) => post.category === "Git & GitHub")
+    .sort((a, b) => (a.part ?? 999) - (b.part ?? 999))
+    .map((post, index) => ({
+      slug: post.slug,
+      title: post.title,
+      description: post.description,
+      part: post.part ?? index + 1,
+      partLabel:
+        post.partLabel ??
+        `পর্ব ${new Intl.NumberFormat("bn-BD", { minimumIntegerDigits: 2 }).format(post.part ?? index + 1)}`,
+      readingTime: post.readingTime,
+      youtubeId: post.youtubeId ?? "DEMO_VIDEO_ID",
+    }));
+});
+
+/**
  * Get previous and next posts in the same series (ordered by ascending part).
  */
 export function getAdjacentSeriesPosts(currentPost: Post): {

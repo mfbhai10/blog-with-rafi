@@ -2,6 +2,7 @@ import Link from "next/link";
 import SectionTitle from "@/components/SectionTitle";
 import BlogCard from "@/components/BlogCard";
 import TopicPill from "@/components/TopicPill";
+import HomeSeminarBanner from "@/components/HomeSeminarBanner";
 import HomeVideoSection from "@/components/HomeVideoSection";
 import { categoryToSlug } from "@/lib/categories";
 import { getAllPosts, getOrderedCategories } from "@/lib/posts";
@@ -129,47 +130,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Featured Seminar Series Banner */}
-      <section className="px-4 pb-8 pt-2 sm:px-6 sm:pb-12">
-        <div className="mx-auto max-w-6xl">
-          <div className="relative overflow-hidden rounded-4xl border border-accent/40 bg-linear-to-br from-primary/10 via-surface to-accent/15 p-6 shadow-md sm:p-8 lg:p-10">
-            <div className="max-w-4xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-accent">
-                <span aria-hidden="true">★</span>
-                <span>UIU DEVELOPERS HUB-COMMUNITY SEMINAR SPECIAL</span>
-              </div>
-
-              <h2 className="font-heading text-2xl font-bold tracking-tight text-primary sm:text-3xl lg:text-4xl">
-                Git &amp; GitHub A-Z: Basic to Advance (সম্পূর্ণ বাংলা গাইড ও
-                ভিডিও সিরিজ)
-              </h2>
-
-              <p className="mt-4 max-w-3xl text-sm leading-7 text-text-primary/85 sm:text-base sm:leading-8">
-                UIU Innovation Hub-এ অনুষ্ঠিত সেমিনারের অফিশিয়াল লার্নিং
-                রিসোর্স — একদম শুরু থেকে প্রফেশনাল ভার্সন কন্ট্রোল, ব্রাঞ্চিং,
-                পুল রিকোয়েস্ট এবং টিম কলাবোরেশন শিখুন ধাপে ধাপে।
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
-                <Link
-                  href="/blog?category=git-github"
-                  className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-md shadow-primary/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <span>সিরিজটি পড়ুন</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link
-                  href="/videos?category=git-github"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-primary shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
-                >
-                  <span>ভিডিও প্লেলিস্ট দেখুন</span>
-                  <span aria-hidden="true">▶</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 2. Featured Seminar Series Banner (Dynamic Progress) */}
+      <HomeSeminarBanner />
 
       {/* 3. Latest Dev Logs */}
       <section className="px-4 py-14 sm:px-6 sm:py-18">

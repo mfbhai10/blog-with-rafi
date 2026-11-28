@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import {
+  Hind_Siliguri,
+  Inter,
+  JetBrains_Mono,
+  Space_Grotesk,
+} from "next/font/google";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
+import { GamificationProvider } from "@/components/GamificationProvider";
+import { getSeriesEpisodes } from "@/lib/posts";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -17,6 +24,13 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "600"],
+  display: "swap",
+});
+
+const hindSiliguri = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  variable: "--font-bengali",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -38,20 +52,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const seriesEpisodes = getSeriesEpisodes();
+
   return (
     <html
       lang="bn"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${hindSiliguri.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="relative isolate overflow-x-clip bg-background font-body text-text-primary">
         <AnimatedBackground />
         <ThemeProvider>
-          <div className="relative z-10 flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          <GamificationProvider seriesEpisodes={seriesEpisodes}>
+            <div className="relative z-10 flex min-h-screen flex-col">
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </GamificationProvider>
         </ThemeProvider>
       </body>
     </html>
