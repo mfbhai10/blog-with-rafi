@@ -7,6 +7,7 @@ import BlogCard from "@/components/BlogCard";
 import LearningPathRoadmap from "@/components/LearningPathRoadmap";
 import { useGamification } from "@/components/GamificationProvider";
 import { categoryToSlug, resolveCategoryParam } from "@/lib/categories";
+import { toBengaliNumber } from "@/lib/gamification";
 
 type PostPreview = {
   slug: string;
@@ -30,7 +31,7 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const { isHydrated, isEpisodeCompleted } = useGamification();
+  const { isHydrated, isEpisodeCompleted, totalEpisodes } = useGamification();
 
   const [gitViewMode, setGitViewMode] = useState<"path" | "grid">("path");
 
@@ -185,9 +186,9 @@ export default function BlogFilter({ posts, categories }: BlogFilterProps) {
 
         {isGitCategory ? (
           <p className="mt-4 text-sm text-muted">
-            UIU Developer Sub-Community সেমিনার সিরিজ: পোস্টগুলো{" "}
+            UIU Developer Hub সেমিনার সিরিজ: পোস্টগুলো{" "}
             <strong className="font-semibold text-text-primary">
-              পর্ব ০১ থেকে পর্ব ০৭
+              পর্ব ০১ থেকে পর্ব {toBengaliNumber(totalEpisodes)}
             </strong>{" "}
             ক্রমানুসারে (Ascending Part Order) সাজানো হয়েছে।
           </p>

@@ -147,7 +147,7 @@ export function getRankForXp(
   maxXp: number,
   allCompleted: boolean,
 ): RankInfo {
-  if (allCompleted && maxXp > 0 && xp >= maxXp) {
+  if (allCompleted) {
     return {
       title: "Git & GitHub Master 🏆",
       subtitle: "১০০% সম্পন্ন · ফুল স্ট্যাক সেমিনার চ্যাম্পিয়ন",
@@ -163,7 +163,9 @@ export function getRankForXp(
     };
   }
 
-  if (xp <= 150) {
+  const ratio = maxXp > 0 ? xp / maxXp : 0;
+
+  if (ratio <= 0.25) {
     return {
       title: "Repo Explorer",
       subtitle: "কমিট ও ব্রাঞ্চ শিক্ষানবিশ",
@@ -171,7 +173,7 @@ export function getRankForXp(
     };
   }
 
-  if (xp <= 350) {
+  if (ratio <= 0.6) {
     return {
       title: "Branch Tactician",
       subtitle: "মার্জ ও কনফ্লিক্ট সমাধানকারী",

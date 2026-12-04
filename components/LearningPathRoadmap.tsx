@@ -5,15 +5,16 @@ import { useGamification } from "@/components/GamificationProvider";
 import CompletionBadgeCard from "@/components/CompletionBadgeCard";
 import { toBengaliNumber, XP_EPISODE_COMPLETE } from "@/lib/gamification";
 
-// Desktop S-curve horizontal offsets (centered around axis)
+// Desktop smooth S-curve horizontal offsets (8-step continuous wave)
 const ZIGZAG_OFFSETS = [
   "md:translate-x-0",
-  "md:-translate-x-14",
+  "md:-translate-x-12",
   "md:-translate-x-20",
+  "md:-translate-x-12",
   "md:translate-x-0",
-  "md:translate-x-14",
+  "md:translate-x-12",
   "md:translate-x-20",
-  "md:translate-x-0",
+  "md:translate-x-12",
 ];
 
 export default function LearningPathRoadmap() {
