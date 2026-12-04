@@ -8,6 +8,7 @@ series: "সহজ বাংলায় গিট ও গিটহাব"
 part: 8
 partLabel: "পর্ব ০৮"
 youtubeId: "DEMO_VIDEO_ID"
+coverImage: "/images/git-github-series/ep08-story-conflict-whiteboard-cr.webp"
 ---
 
 > **গল্পের শুরু (অ্যানালজি) — রাহাদ আর সাইফুলের গল্প: একটাই হোয়াইটবোর্ড, দুজন বন্ধুর দুই রকম লেখা!**
@@ -21,6 +22,8 @@ youtubeId: "DEMO_VIDEO_ID"
 > রাহাদ হেসে সাইফুলের পিঠ চাপড়ে বলল, "আরে ভয় পাওয়ার কিচ্ছু নেই! মার্জ কনফ্লিক্ট কোনো এরর বা ভাইরাস না—এটা বরং গিটের বুদ্ধিমত্তা! ভাব তো, একজন ক্লাস রিপ্রেজেন্টেটিভকে (CR) যদি আমি বলি কাল সকাল ৯টায় এক্সট্রা ক্লাস, আর তুই ঠিক ওই একই সময়ে বলিস কাল সকাল ৯টায় পিকনিক মিটিং—তাহলে বেচারা সিআর নিজে থেকে কার কথা কেটে দেবে? সে তখন দুজনকেই ডেকে বলবে: ভাই, তোমরা দুজন কথা বলে ঠিক করো ৯টায় কোনটা রাখব!"
 >
 > "গিট ঠিক ওই ভদ্র সিআর-এর কাজটাই করেছে! ও দুজনের কোডের কোনোটাই না মুছে পাশাপাশি রেখে তোমাকে জিজ্ঞেস করছে—ভাই, রাহাদের লাইনটা রাখবে, নাকি সাইফুলেরটা, নাকি দুটোই মিলিয়ে নতুন কিছু লিখবে?"
+
+![Rahad and Saiful writing different titles on line 10 of a whiteboard while a neutral Git CR pauses them to decide](/images/git-github-series/ep08-story-conflict-whiteboard-cr.webp "চিত্র ৮.১: একটাই লাইনে দুজনের দুই দাবি! ভদ্র সিআর-এর মতো থেমে গিয়ে গিট দুজনকে সিদ্ধান্ত নিতে বলছে।")
 
 ## গল্প থেকে টেকনোলজি: রাহাদ-সাইফুলের গল্প কীভাবে গিট/গিটহাবের সাথে মিলে যায়?
 
@@ -46,6 +49,9 @@ youtubeId: "DEMO_VIDEO_ID"
 
 - **ধাপ ১ (কনফ্লিক্ট ফাইল চেনা):** `git status` কমান্ড চালালে `both modified: index.html` হিসেবে লাল রঙে কনফ্লিক্ট হওয়া ফাইলটির নাম দেখাবে।
 - **ধাপ ২ (কোড বাছাই করা):** ফাইলটি VS Code-এ খুলুন। VS Code-এ ওপরেই চারটি ক্লিকেবল বাটন দেখতে পাবেন: **Accept Current Change** (বর্তমানটা রাখো), **Accept Incoming Change** (নতুনটা রাখো), **Accept Both Changes** (দুটোই রাখো), অথবা **Compare Changes**। আপনি চাইলে হাতে লিখেও দুটো মিলিয়ে সুন্দর একটা কোড রাখতে পারেন।
+
+![VS Code merge conflict editor UI showing HEAD and incoming branch markers with accept buttons](/images/git-github-series/ep08-diagram-vscode-conflict-resolve.webp "চিত্র ৮.২: VS Code-এ মার্জ কনফ্লিক্ট মার্কার এবং Accept Current / Incoming / Both বাটনের ব্যবহার।")
+
 - **ধাপ ৩ (মার্কার মুছে ফেলা):** নিশ্চিত করুন যে ফাইলের ভেতর `<<<<<<<`, `=======` বা `>>>>>>>`—এই চিহ্নগুলোর একটিও আর অবশিষ্ট নেই!
 - **ধাপ ৪ (স্টেজ ও কমিট):** ফাইলটি সেভ করে টার্মিনালে `git add index.html` এবং তারপর `git commit -m "fix: resolve merge conflict in index.html"` চালালেই কনফ্লিক্ট সমাধান হয়ে মার্জ সম্পন্ন হয়ে যাবে!
 

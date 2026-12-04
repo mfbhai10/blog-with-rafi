@@ -8,6 +8,7 @@ series: "সহজ বাংলায় গিট ও গিটহাব"
 part: 6
 partLabel: "পর্ব ০৬"
 youtubeId: "DEMO_VIDEO_ID"
+coverImage: "/images/git-github-series/ep06-story-gitignore-shield.webp"
 ---
 
 > **গল্পের শুরু (অ্যানালজি) — রাহাদ আর সাইফুলের গল্প: ব্যাগের গোপন পকেট, প্রোজেক্টের মলাট আর ডাকনাম**
@@ -34,6 +35,8 @@ youtubeId: "DEMO_VIDEO_ID"
 
 প্রোজেক্টের রুট ফোল্ডারে `.gitignore` নামে একটি সাধারণ টেক্সট ফাইল তৈরি করে তার ভেতর যে ফাইল বা ফোল্ডারের নাম লিখে দেবেন, গিট সেগুলোকে সম্পূর্ণ উপেক্ষা (ignore) করবে। `git status` বা `git add .` দিলেও সেগুলো আর স্টেজিং এরিয়ায় যাবে না। সাধারণত যেসব জিনিস `.gitignore`-এ রাখা উচিত:
 
+![Rahad holding a gitignore shield blocking node_modules and secret env files from flying into GitHub cloud](/images/git-github-series/ep06-story-gitignore-shield.webp "চিত্র ৬.১: ভুল করে গোপন পাসওয়ার্ড (.env) আর ৩০০ এমবির node_modules পুশ হওয়া থেকে প্রোজেক্টকে বাঁচাচ্ছে .gitignore ঢাল!")
+
 - **গোপন তথ্য ও পাসওয়ার্ড:** `.env` ফাইল, API Keys, ডাটাবেস ক্রেডেনশিয়াল। (পাবলিক রিপোজিটরিতে এগুলো চলে গেলে হ্যাকাররা মুহূর্তেই তা চুরি করতে পারে!)
 - **ভারী প্যাকেজ ও ডিপেন্ডেন্সি ফোল্ডার:** যেমন JavaScript-এর `node_modules/`, Python-এর `venv/` বা `__pycache__/`—কারণ এগুলো `package.json` বা `requirements.txt` থেকে যে কেউ এক কমান্ডেই ইনস্টল করে নিতে পারে।
 - **অপারেটিং সিস্টেম ও এডিটরের নিজস্ব ফাইল:** যেমন ম্যাকের `.DS_Store`, উইন্ডোজের `Thumbs.db`, অথবা `.vscode/` লগ ফাইল।
@@ -49,6 +52,8 @@ youtubeId: "DEMO_VIDEO_ID"
 | বুলেট ও নাম্বার লিস্ট | `- আইটেম ১` অথবা `1. ধাপ ১` | গোছানো তালিকা তৈরি করা |
 | লিংক ও ছবি | `[ওয়েবসাইট](url)` এবং `![লোগো](img.png)` | ক্লিকেবল লিংক ও প্রোজেক্ট স্ক্রিনশট |
 | কোড ব্লক | তিনটি ব্যাকটিক (<code>\`\`\`</code>) দিয়ে কোড ঘিরে দেওয়া | সুন্দর সিনট্যাক্স-হাইলাইটেড কোড বক্স |
+
+![Two-panel infographic showing README markdown book cover analogy and Git Aliases command shortcuts](/images/git-github-series/ep06-concept-readme-and-aliases.webp "চিত্র ৬.২: প্রোজেক্টের আকর্ষণীয় মলাট README.md এবং সময় বাঁচানোর জাদু Git Aliases (যেমন: git status → git st)।")
 
 ## ৩. গিট অ্যালিয়াস (Git Aliases): প্রো ডেভেলপারদের কমান্ড শর্টকাট
 

@@ -8,6 +8,7 @@ series: "সহজ বাংলায় গিট ও গিটহাব"
 part: 7
 partLabel: "পর্ব ০৭"
 youtubeId: "DEMO_VIDEO_ID"
+coverImage: "/images/git-github-series/ep07-story-branching-tracing-paper.webp"
 ---
 
 > **গল্পের শুরু (অ্যানালজি) — রাহাদ আর সাইফুলের গল্প: মূল ড্রয়িং ক্যানভাস বনাম ট্রেসিং পেপারের জাদু**
@@ -19,6 +20,8 @@ youtubeId: "DEMO_VIDEO_ID"
 > রাহাদ তখন আইডিয়া দিল: "শোন, ধর আমাদের কাছে একটা অরিজিনাল আর্ট পেপার আছে, যেটায় সুন্দর একটা ছবি আঁকা। ওটাকে আমরা নাম দিলাম `main`। এখন তুই যদি ওই ছবির ওপর নতুন করে একটা গাড়ি আঁকতে চাস, সরাসরি অরিজিনাল পেপারে পেন্সিল না চালিয়ে ওটার একটা ফটোকপি বা সমান্তরাল কপি বের করে নে! সেই আলাদা কপিটার নাম দে `feature-payment`। আর আমি আরেকটা কপি বের করে নাম দিলাম `feature-dark-mode`।"
 >
 > "এখন তুই তোর কপিতে যত খুশি এক্সপেরিমেন্ট কর—ভুল হলেও আমাদের মূল ছবিটা (`main`) একদম সুরক্ষিত থাকবে! যখন তোর পেমেন্ট ফিচারটা ১০০% টেস্টেড আর পারফেক্ট হয়ে যাবে, তখন আমরা তোর কপির কাজটা এনে মূল ছবিটার সাথে সুন্দর করে জুড়ে দেব। এই আলাদা কপি বা রাস্তা বানানোকে গিটে বলে **ব্রাঞ্চিং (Branching)**, আর কাজ শেষে মূল রাস্তায় জুড়ে দেওয়াকে বলে **মার্জিং (Merging)**!"
+
+![Rahad and Saiful sketching new features on separate tracing papers above a safe main canvas representing Git branching](/images/git-github-series/ep07-story-branching-tracing-paper.webp "চিত্র ৭.১: মূল ছবি (main) একদম অক্ষত রেখে আলাদা ট্রেসিং পেপারে (feature branch) রাহাদ ও সাইফুলের নিরাপদ এক্সপেরিমেন্ট।")
 
 ## গল্প থেকে টেকনোলজি: রাহাদ-সাইফুলের গল্প কীভাবে গিট/গিটহাবের সাথে মিলে যায়?
 
@@ -44,6 +47,8 @@ youtubeId: "DEMO_VIDEO_ID"
 ## ৩. ২-ওয়ে মার্জ (Fast-Forward Merge) বনাম ৩-ওয়ে মার্জ (3-Way Merge)
 
 আপনি যখন একটি ব্রাঞ্চকে `main` ব্রাঞ্চের সাথে মার্জ করেন, তখন পরিস্থিতির ওপর নির্ভর করে গিট মূলত দুইভাবে মার্জ সম্পন্ন করে—এটি ইন্টারভিউ এবং অ্যাডভান্সড গিটের খুব গুরুত্বপূর্ণ একটি টপিক:
+
+![Git merge diagram comparing linear 2-Way Fast-Forward merge with diamond-shaped 3-Way merge commit](/images/git-github-series/ep07-diagram-2way-vs-3way-merge.webp "চিত্র ৭.২: ২-ওয়ে (Fast-Forward) মার্জের সরলরেখা বনাম ৩-ওয়ে মার্জের নতুন Merge Commit নোড।")
 
 | বৈশিষ্ট্য | ২-ওয়ে / ফাস্ট-ফরওয়ার্ড মার্জ (2-Way / Fast-Forward) | ৩-ওয়ে মার্জ (3-Way Merge) |
 | --- | --- | --- |

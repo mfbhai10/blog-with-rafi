@@ -8,6 +8,7 @@ series: "সহজ বাংলায় গিট ও গিটহাব"
 part: 3
 partLabel: "পর্ব ০৩"
 youtubeId: "DEMO_VIDEO_ID"
+coverImage: "/images/git-github-series/ep03-story-staging-photo-stage.webp"
 ---
 
 > **গল্পের শুরু (অ্যানালজি) — রাহাদ আর সাইফুলের গল্প: ফটোগ্রাফার আর বিয়ের স্টেজের রহস্য!**
@@ -21,6 +22,8 @@ youtubeId: "DEMO_VIDEO_ID"
 > "ধর হঠাৎ একজন দেখল তার জুতার ফিতা খোলা, সে স্টেজ থেকে নেমে গেল—এটাই হলো আনস্টেজিং (`git restore --staged`)। এরপর সবাই যখন রেডি, তখন ফটোগ্রাফার ক্যামেরায় ক্লিক করে ছবিটা তুলে অ্যালবামে সেভ করে নিল এবং নিচে ক্যাপশন লিখে দিল: *ফ্রেশার্স ২০২৬ — হোমপেজ টিম*। এই ছবি তুলে অ্যালবামে স্থায়ীভাবে সেভ করার কাজটাই হলো `git commit`, আর অ্যালবামটা হলো আমাদের **লোকাল রিপোজিটরি (Local Repository)**!"
 >
 > সাইফুলের চোখ চকচক করে উঠল! "ওহ! তার মানে আমি যদি আজ দশটা ফাইলে কাজ করি, কিন্তু তার মধ্যে শুধু তিনটা ফাইল একসাথে সেভ করতে চাই, তাহলে ওই তিনটাকে `git add` দিয়ে স্টেজে তুলে তারপর `git commit` করতে পারব!" রাহাদ হাততালি দিয়ে বলল, "একদম হানড্রেড পারসেন্ট!"
+
+![University freshers group photo stage analogy explaining Git working directory, staging area, and commit](/images/git-github-series/ep03-story-staging-photo-stage.webp "চিত্র ৩.১: মাঠ (Working Directory) থেকে নির্দিষ্ট বন্ধুদের স্টেজে (Staging Area) ডেকে এনে ছবি তুলে অ্যালবামে (Commit) সেভ করার গল্প।")
 
 ## গল্প থেকে টেকনোলজি: রাহাদ-সাইফুলের গল্প কীভাবে গিট/গিটহাবের সাথে মিলে যায়?
 
@@ -38,6 +41,8 @@ youtubeId: "DEMO_VIDEO_ID"
 ## ২. গিটের তিনটি ধাপ এবং ফাইলের চারটি অবস্থা
 
 গিটের আর্কিটেকচার বুঝতে হলে তিনটি জায়গা মনে রাখবেন: **(১) ওয়ার্কিং ডিরেক্টরি (Working Directory)**, **(২) স্টেজিং এরিয়া (Staging Area)**, এবং **(৩) লোকাল রিপোজিটরি (Local Repository)**। আপনার প্রোজেক্টের প্রতিটি ফাইল সাধারণত চারটি অবস্থার যেকোনো একটিতে থাকে:
+
+![Technical workflow diagram of Git Working Directory, Staging Area, and Local Repository](/images/git-github-series/ep03-diagram-git-architecture.webp "চিত্র ৩.২: গিটের তিনটি মূল ধাপ — Working Directory, Staging Area এবং Local Repository-র মধ্যে ফাইলের যাতায়াত।")
 
 - **আনট্র্যাকড (Untracked):** ফোল্ডারে নতুন ফাইল বানিয়েছেন, কিন্তু গিটকে এখনো চেনাননি।
 - **মডিফায়েড (Modified):** আগে ট্র্যাক করা কোনো ফাইলে নতুন পরিবর্তন করেছেন, কিন্তু এখনো স্টেজিং এরিয়ায় পাঠাননি।

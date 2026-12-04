@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import CharacterIntroCard from "@/components/CharacterIntroCard";
 import { useGamification } from "@/components/GamificationProvider";
 import CompletionBadgeCard from "@/components/CompletionBadgeCard";
 import { toBengaliNumber, XP_EPISODE_COMPLETE } from "@/lib/gamification";
@@ -99,6 +101,24 @@ export default function LearningPathRoadmap() {
             aria-label="Git & GitHub রোডম্যাপ অগ্রগতি"
           />
         </div>
+      </div>
+
+      {/* Series Hero Banner & Character Intro Card */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center">
+        <figure className="overflow-hidden rounded-3xl border border-border bg-surface shadow-sm">
+          <Image
+            src="/images/git-github-series/series-hero-git-github-bangla.webp"
+            alt="সহজ বাংলায় গিট ও গিটহাব: রাহাদ ও সাইফুলের গল্পে গল্পে জিরো থেকে প্রো"
+            width={1280}
+            height={720}
+            sizes="(max-width: 1024px) 100vw, 540px"
+            className="block h-auto w-full object-cover"
+          />
+          <figcaption className="border-t border-border bg-surface-soft/80 px-4 py-2.5 text-center text-xs font-medium text-muted">
+            সহজ বাংলায় গিট ও গিটহাব: রাহাদ ও সাইফুলের গল্পে গল্পে জিরো থেকে প্রো
+          </figcaption>
+        </figure>
+        <CharacterIntroCard />
       </div>
 
       {/* Duolingo-style S-Curve / Zigzag (Desktop) & Vertical Timeline (Mobile) */}

@@ -1,9 +1,11 @@
 import type { ComponentPropsWithoutRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import CharacterIntroCard from "@/components/CharacterIntroCard";
 import CodeBlock from "@/components/CodeBlock";
 import EpisodeCheckpoint from "@/components/EpisodeCheckpoint";
 import PostVideoEmbed from "@/components/PostVideoEmbed";
@@ -49,10 +51,31 @@ export async function generateMetadata({
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostOrNotFound(slug);
+  const ogImage =
+    post.coverImage ??
+    (post.category === "Git & GitHub"
+      ? "/images/git-github-series/series-hero-git-github-bangla.webp"
+      : undefined);
 
   return {
     title: `${post.title} | Blog with Rafi`,
     description: post.description,
+    ...(ogImage
+      ? {
+          openGraph: {
+            title: `${post.title} | Blog with Rafi`,
+            description: post.description,
+            images: [
+              {
+                url: ogImage,
+                width: 1280,
+                height: 720,
+                alt: post.title,
+              },
+            ],
+          },
+        }
+      : {}),
   };
 }
 
@@ -120,6 +143,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             ) : null}
           </header>
         </div>
+
+        {/* Character Intro Card at the start of Episode 1 */}
+        {post.part === 1 && isSeriesEpisode ? (
+          <div className="mt-8">
+            <CharacterIntroCard />
+          </div>
+        ) : null}
 
         {/* Embedded YouTube Video Section (Synced with Gamification) */}
         {hasVideo ? (
@@ -244,18 +274,38 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 hr: (props) => (
                   <hr className="my-10 border-border" {...props} />
                 ),
-                img: ({ src, alt, ...props }: MarkdownImageProps) => {
-                  if (!src) return null;
+                img: ({ src, alt, title, ...props }: MarkdownImageProps) => {
+                  if (!src || typeof src !== "string") return null;
+                  const isLocal = src.startsWith("/");
+
                   return (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={src}
-                      alt={alt ?? ""}
-                      loading="lazy"
-                      decoding="async"
-                      className="my-8 max-w-full rounded-2xl border border-border shadow-sm"
-                      {...props}
-                    />
+                    <span className="my-8 block overflow-hidden rounded-3xl border border-border bg-surface-soft shadow-sm">
+                      {isLocal ? (
+                        <Image
+                          src={src}
+                          alt={alt ?? ""}
+                          width={1280}
+                          height={720}
+                          sizes="(max-width: 768px) 100vw, 720px"
+                          className="block h-auto w-full object-cover"
+                        />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={src}
+                          alt={alt ?? ""}
+                          loading="lazy"
+                          decoding="async"
+                          className="block h-auto w-full object-cover"
+                          {...props}
+                        />
+                      )}
+                      {title ? (
+                        <span className="block border-t border-border bg-surface-soft/90 px-4 py-3 text-center text-xs font-medium leading-6 text-muted sm:text-sm">
+                          {title}
+                        </span>
+                      ) : null}
+                    </span>
                   );
                 },
               }}

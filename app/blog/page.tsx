@@ -8,6 +8,19 @@ export const metadata: Metadata = {
   title: "Dev Logs | Blog with Rafi",
   description:
     "রাফির dev log, Git & GitHub সেমিনার সিরিজ, coding note, tutorial, আর শেখার journey-এর লেখা পড়ুন।",
+  openGraph: {
+    title: "Git & GitHub A-Z বাংলা সিরিজ ও Dev Logs | Blog with Rafi",
+    description:
+      "সহজ বাংলায় গিট ও গিটহাব: রাহাদ ও সাইফুলের গল্পে গল্পে জিরো থেকে প্রো — blog-with-rafi × UIU Developer Hub",
+    images: [
+      {
+        url: "/images/git-github-series/series-hero-git-github-bangla.webp",
+        width: 1280,
+        height: 720,
+        alt: "সহজ বাংলায় গিট ও গিটহাব: রাহাদ ও সাইফুলের গল্পে গল্পে জিরো থেকে প্রো",
+      },
+    ],
+  },
 };
 
 export default function BlogPage() {

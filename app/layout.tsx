@@ -42,9 +42,20 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://blog-with-rafi.vercel.app"),
   title: "Blog with Rafi | মুতাসিম ফুয়াদ রাফি-র Dev Log",
   description:
     "মুতাসিম ফুয়াদ রাফি-র personal dev log — Full-Stack Web Development, DevOps, এবং Generative AI / LLM Research নিয়ে বাংলায় নোট ও টিউটোরিয়াল।",
+  openGraph: {
+    images: [
+      {
+        url: "/images/git-github-series/series-hero-git-github-bangla.webp",
+        width: 1280,
+        height: 720,
+        alt: "সহজ বাংলায় গিট ও গিটহাব: রাহাদ ও সাইফুলের গল্পে গল্পে জিরো থেকে প্রো — blog-with-rafi × UIU Developer Hub",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

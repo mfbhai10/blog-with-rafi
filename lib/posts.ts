@@ -22,6 +22,7 @@ export interface PostFrontmatter {
   part?: number;
   partLabel?: string;
   youtubeId?: string;
+  coverImage?: string;
 }
 
 export interface Post extends PostFrontmatter {
@@ -114,6 +115,7 @@ export const getAllPosts = cache((): PostPreview[] => {
         part: post.part,
         partLabel: post.partLabel,
         youtubeId: post.youtubeId,
+        coverImage: post.coverImage,
       };
 
       return preview;

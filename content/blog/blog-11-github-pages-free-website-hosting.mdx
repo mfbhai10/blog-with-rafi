@@ -8,6 +8,7 @@ series: "সহজ বাংলায় গিট ও গিটহাব"
 part: 11
 partLabel: "পর্ব ১১"
 youtubeId: "DEMO_VIDEO_ID"
+coverImage: "/images/git-github-series/ep11-story-github-pages-gallery.webp"
 ---
 
 > **গল্পের শুরু (অ্যানালজি) — রাহাদ আর সাইফুলের গল্প: ড্রয়ারে রাখা চিত্রকর্ম বনাম আর্ট গ্যালারির প্রদর্শনী**
@@ -17,6 +18,8 @@ youtubeId: "DEMO_VIDEO_ID"
 > সাইফুল চিন্তায় পড়ে গেল। ডোমেইন আর হোস্টিং কিনতে গেলে তো প্রতি বছর কয়েক হাজার টাকা খরচ, স্টুডেন্ট অবস্থায় এত টাকা কোথায় পাবে? রাহাদ হেসে বলল, "আরে দোস্ত, গিটহাব আমাদের শুধু কোড রাখার গুদামই দেয় না—একটা ফ্রি আর্ট গ্যালারিও দেয়!"
 >
 > "ভাব তো, এতদিন আমাদের কোডগুলো ছিল গিটহাবের ড্রয়ারে রাখা স্কেচের মতো—যে কেউ ড্রয়ার খুলে ফাইল দেখতে পারত। এখন আমরা যদি গিটহাবের একটাই সুইচ অন করে দিই, গিটহাব নিজেই আমাদের সেই HTML, CSS, JavaScript ফাইলগুলোকে একটা লাইভ ওয়েবসাইট বানিয়ে সারা দুনিয়ার জন্য প্রদর্শনীতে ঝুলিয়ে দেবে—একদম ফ্রিতে! সেই জাদুর সার্ভিসটার নামই হলো **গিটহাব পেজেস (GitHub Pages)**!"
+
+![Rahad flipping GitHub Pages toggle transforming raw HTML files in a drawer into a live public web art gallery](/images/git-github-series/ep11-story-github-pages-gallery.webp "চিত্র ১১.১: গিটহাব পেজেসের সুইচ অন করতেই ড্রয়ারে রাখা কোড হয়ে গেল সবার দেখার জন্য ফ্রি লাইভ আর্ট গ্যালারি!")
 
 ## গল্প থেকে টেকনোলজি: রাহাদ-সাইফুলের গল্প কীভাবে গিট/গিটহাবের সাথে মিলে যায়?
 
@@ -38,6 +41,8 @@ youtubeId: "DEMO_VIDEO_ID"
 - **ধাপ ৩ (Settings → Pages):** গিটহাবে ওই রিপোজিটরিটি খুলে ওপরের ট্যাব থেকে **Settings**-এ যান, তারপর বাম পাশের মেনু থেকে **Pages** অপশনে ক্লিক করুন।
 - **ধাপ ৪ (ব্রাঞ্চ সিলেক্ট):** Build and deployment সেকশনের নিচে Source হিসেবে `Deploy from a branch` রাখুন। এরপর Branch ড্রপডাউন থেকে `main` এবং ফোল্ডার হিসেবে `/ (root)` সিলেক্ট করে **Save** বাটনে ক্লিক করুন।
 - **ধাপ ৫ (লাইভ লিংক প্রাপ্তি):** ১ থেকে ২ মিনিট অপেক্ষা করে পেজটি রিফ্রেশ দিন। ওপরেই একটি সুন্দর লাইভ লিংক চলে আসবে: `https://your-username.github.io/repository-name/`! এই লিংকটিই আপনি আপনার ফেসবুক, লিংকডইন, সিভি বা বন্ধুদের সাথে শেয়ার করতে পারবেন।
+
+![Pipeline graphic from index.html in public GitHub repo through Settings Pages to live username.github.io website](/images/git-github-series/ep11-diagram-github-pages-pipeline.webp "চিত্র ১১.২: রুটে থাকা index.html থেকে ফ্রি লাইভ ওয়েবসাইট এবং অটো-ডিপ্লয়মেন্ট পাইপলাইন।")
 
 ## ৩. ওয়েবসাইট আপডেট করলে কী করবেন?
 
