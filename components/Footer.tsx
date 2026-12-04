@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
@@ -66,14 +67,50 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-14">
+    <footer className="relative isolate overflow-hidden pt-8">
+      {/* Seamless Masked Wave Background (Theme-Aware Light/Dark) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          maskImage: "linear-gradient(to bottom, transparent 0%, black 25%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 25%)",
+        }}
+      >
+        <Image
+          src="/images/brand/footer-light.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="block object-cover object-bottom dark:hidden"
+        />
+        <Image
+          src="/images/brand/footer-dark.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="hidden object-cover object-bottom dark:block"
+        />
+        <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-[#060913]/45 via-[#060913]/15 to-transparent dark:block" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-5xl px-6 py-12 sm:py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           {/* About Section */}
           <div className="space-y-4">
-            <h3 className="text-base font-bold tracking-tight text-primary">
-              Blog with Rafi
-            </h3>
+            <div className="flex items-center gap-2.5">
+              <Image
+                src="/images/brand/logo.webp"
+                alt=""
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 object-contain"
+              />
+              <h3 className="text-base font-bold tracking-tight text-primary">
+                Blog with Rafi
+              </h3>
+            </div>
             <p className="text-sm leading-6 text-muted">
               Full-Stack Web, DevOps, এবং Generative AI / LLM Research নিয়ে
               মুতাসিম ফুয়াদ রাফি-র personal dev log।

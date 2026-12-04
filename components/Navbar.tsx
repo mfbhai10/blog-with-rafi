@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -34,7 +35,15 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md supports-backdrop-filter:bg-background/80">
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <Image
+              src="/images/brand/logo.webp"
+              alt=""
+              width={32}
+              height={32}
+              priority
+              className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+            />
             <span className="bg-linear-to-r from-primary via-accent to-primary bg-clip-text font-heading text-lg font-bold tracking-tight text-transparent sm:text-xl">
               Blog with Rafi
             </span>
